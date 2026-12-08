@@ -25,12 +25,12 @@ section{padding:55px 0}.sectionhead{text-align:center;max-width:680px;margin:0 a
 footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:52px 0 28px;gap:28px}.stats{margin-bottom:28px}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.levels{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.navlinks a:nth-child(3){display:none}.heroimg{border-radius:16px}.cta{padding:28px 18px}}
-</style>
+.language-switch{position:relative}.language-toggle{font:inherit;font-weight:750;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}.language-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:155px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #193c251b;z-index:10}.language-menu[hidden]{display:none}.language-menu button{display:block;width:100%;padding:9px 10px;text-align:left;background:transparent;border:0;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.language-menu button:hover{background:var(--green2)}@media(max-width:480px){.navlinks{gap:8px}.language-toggle{padding:7px 8px}}</style>
 </head>
 <body>
 <header><nav class="wrap">
 <a class="brand" href="#top" style="text-decoration:none"><img src="assets/app-icon.png" alt="">Sudoku Universe</a>
-<div class="navlinks"><a href="#modes">Chế độ</a><a href="#screens">Hình ảnh</a><a href="#languages">Ngôn ngữ</a><a href="#download">Tải xuống</a></div>
+<div class="navlinks"><a href="#modes">Chế độ</a><a href="#screens">Hình ảnh</a><a href="#languages">Ngôn ngữ</a><a href="#download">Tải xuống</a><div class="language-switch"><button class="language-toggle" type="button" aria-label="Chọn ngôn ngữ" aria-expanded="false">🌐 <span>VI</span> <span aria-hidden="true">▾</span></button><div class="language-menu" hidden><button type="button" data-language="vi">🇻🇳 Tiếng Việt</button><button type="button" data-language="en">🇬🇧 English</button></div></div></div>
 </nav></header>
 <main id="top" class="wrap">
 <div class="hero">
@@ -72,4 +72,132 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <section id="download"><div class="cta"><h2>Sẵn sàng khám phá tư duy logic?</h2><p>Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn.</p><a class="btn primary" href="https://apps.apple.com/app/id6840504148">Tải Sudoku Universe</a></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Sudoku Universe</span></footer>
-</body></html>
+
+<script>
+(() => {
+  const translations = {
+    vi: {
+      meta: "Sudoku Universe — khám phá Sudoku Cổ điển và 8 biến thể, 4 cấp độ khó, thử thách hằng ngày và 20 ngôn ngữ.",
+      title: "Sudoku Universe — Khám phá tư duy logic",
+      nav: ["Chế độ","Hình ảnh","Ngôn ngữ","Tải xuống"],
+      eyebrow: ["Thế giới câu đố tư duy","Tìm thử thách tiếp theo","Thử thách theo nhịp độ của bạn","Tập trung trong từng ván chơi","Chơi bằng ngôn ngữ của bạn"],
+      heroTitle: "Sudoku,<br>theo một cách mới.",
+      lead: "Khám phá lại niềm vui Sudoku. Bắt đầu với chế độ Cổ điển quen thuộc, rồi thử sức với những luật chơi mới, gợi ý hữu ích và câu đố mỗi ngày dành cho mọi trình độ.",
+      buttons: ["Tải trên App Store","Khám phá các chế độ ↓"],
+      stats: ["Chế độ Sudoku","Cấp độ khó","Ngôn ngữ"],
+      modeTitle: "Một chế độ cổ điển. Tám cách tư duy mới.",
+      modeIntro: "Mỗi chế độ phát triển từ luật Sudoku quen thuộc và bổ sung một quy tắc riêng để bạn chinh phục.",
+      modes: [
+        ["Sudoku Cổ điển","Điền các chữ số 1–9 vào mỗi hàng, cột và ô vuông 3×3 sao cho không có chữ số nào lặp lại."],
+        ["Sudoku Đường chéo","Hai đường chéo chính cũng phải chứa đầy đủ các chữ số từ 1 đến 9."],
+        ["Sudoku Nhiệt kế","Các chữ số phải tăng dần dọc theo mỗi nhiệt kế, bắt đầu từ phần bầu tròn."],
+        ["Sudoku Tổng lồng","Tổng các chữ số trong mỗi lồng phải bằng số mục tiêu và không được lặp chữ số."],
+        ["Sudoku Chống Mã","Các ô nằm cách nhau theo nước đi của quân Mã trong cờ vua không được chứa cùng một chữ số."],
+        ["Sudoku Chống Vua","Các ô tiếp xúc nhau theo đường chéo không được chứa cùng một chữ số."],
+        ["Sudoku Windoku","Bốn vùng 3×3 bổ sung cũng phải chứa đầy đủ các chữ số 1–9."],
+        ["Sudoku Không Liên tiếp","Các ô liền kề theo chiều ngang hoặc dọc không được chứa hai số liên tiếp."],
+        ["Sudoku Chẵn – Lẻ","Các ô được đánh dấu chỉ nhận chữ số lẻ hoặc chữ số chẵn theo ký hiệu."]
+      ],
+      levelsTitle: "Bốn cấp độ. Không ngừng tiến bộ.",
+      levelsIntro: "Dù bạn mới làm quen với Sudoku hay đang rèn luyện các kỹ thuật nâng cao, hãy chọn cấp độ phù hợp với mình.",
+      levels: [["Dễ","Làm quen và tự tin"],["Trung bình","Tìm nhịp độ phù hợp"],["Khó","Rèn luyện tư duy"],["Chuyên gia","Chinh phục thử thách"]],
+      screensTitle: "Không gian thư thái cho tư duy sáng rõ.",
+      screensIntro: "Trải nghiệm bàn chơi trực quan, lời giải thích hữu ích, tiến trình mỗi ngày và thống kê chi tiết.",
+      captions: ["Bàn chơi tối ưu cho thao tác","Gợi ý giúp bạn hiểu cách suy luận","Thử thách mới mỗi ngày","Duy trì chuỗi ngày chơi","Theo dõi tiến bộ","Khám phá cả 9 chế độ"],
+      languagesTitle: "Dành cho cộng đồng toàn cầu.",
+      languagesIntro: "Sudoku Universe hỗ trợ 20 ngôn ngữ, giúp bạn tập trung giải đố dù đang ở bất cứ đâu.",
+      ctaTitle: "Sẵn sàng khám phá tư duy logic?",
+      ctaIntro: "Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn.",
+      ctaButton: "Tải Sudoku Universe"
+    },
+    en: {
+      meta: "Sudoku Universe — explore Classic Sudoku and eight logic variants, four difficulty levels, daily challenges and 20 languages.",
+      title: "Sudoku Universe — Explore the Logic",
+      nav: ["Modes","Screenshots","Languages","Download"],
+      eyebrow: ["A world of logic puzzles","Find your next challenge","Your pace, your challenge","Made for focused play","Play in your language"],
+      heroTitle: "Sudoku,<br>reimagined.",
+      lead: "Rediscover the joy of Sudoku. Start with the timeless Classic, then explore fresh rules, thoughtful hints and daily puzzles designed for every skill level.",
+      buttons: ["Download on the App Store","Explore the modes ↓"],
+      stats: ["Sudoku modes","Difficulty levels","App languages"],
+      modeTitle: "One classic. Eight new ways to think.",
+      modeIntro: "Every mode builds on familiar Sudoku logic and adds a distinctive rule to master.",
+      modes: [
+        ["Classic Sudoku","Fill every row, column and 3×3 box with digits 1–9, without repeats."],
+        ["Diagonal Sudoku","Both main diagonals must also contain every digit from 1 to 9."],
+        ["Thermo Sudoku","Numbers increase along each thermometer, starting at its bulb."],
+        ["Killer Sudoku","Each cage adds up to its target, with no repeated digits inside."],
+        ["Anti-Knight","Cells a chess-knight move apart cannot contain the same digit."],
+        ["Anti-King","Cells touching diagonally cannot contain the same digit."],
+        ["Windoku","Four additional 3×3 windows must each contain digits 1–9."],
+        ["Non-Consecutive","Orthogonally adjacent cells cannot hold consecutive numbers."],
+        ["Odd-Even","Marked cells accept only odd or only even digits, as indicated."]
+      ],
+      levelsTitle: "Four levels. Room to grow.",
+      levelsIntro: "Whether you are learning the basics or refining advanced techniques, choose the challenge that feels right.",
+      levels: [["Easy","Build confidence"],["Medium","Find your rhythm"],["Hard","Sharpen your logic"],["Expert","Master the challenge"]],
+      screensTitle: "A calm space for clear thinking.",
+      screensIntro: "Enjoy a clear board, helpful explanations, daily progress and detailed statistics.",
+      captions: ["A board made for your thumb","Hints that explain the logic","A fresh puzzle every day","Keep your streak going","See your progress","Explore all nine modes"],
+      languagesTitle: "Built for a global community.",
+      languagesIntro: "Sudoku Universe supports 20 languages so you can focus on the puzzle, wherever you are.",
+      ctaTitle: "Ready to explore the logic?",
+      ctaIntro: "Choose a mode, pick your level and enjoy your next Sudoku session.",
+      ctaButton: "Get Sudoku Universe"
+    }
+  };
+  const $ = (selector) => document.querySelector(selector);
+  const $ = (selector) => [...document.querySelectorAll(selector)];
+  const toggle = $(".language-toggle");
+  const menu = $(".language-menu");
+  const setText = (element, value) => { element.textContent = value; };
+  function applyLanguage(lang) {
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.querySelector('meta[name="description"]').content = t.meta;
+    document.title = t.title;
+    $(".navlinks > a").forEach((el,i) => setText(el,t.nav[i]));
+    $(".hero .eyebrow")[0].textContent = t.eyebrow[0];
+    $(".hero h1").innerHTML = t.heroTitle;
+    $(".lead").textContent = t.lead;
+    $(".actions a").forEach((el,i) => setText(el,t.buttons[i]));
+    $(".stat span").forEach((el,i) => setText(el,t.stats[i]));
+    const sections = $("main > section");
+    sections[0].querySelector(".eyebrow").textContent = t.eyebrow[1];
+    sections[0].querySelector("h2").textContent = t.modeTitle;
+    sections[0].querySelector(".sectionhead p").textContent = t.modeIntro;
+    $(".card").forEach((el,i) => { el.querySelector("h3").textContent=t.modes[i][0];el.querySelector("p").textContent=t.modes[i][1]; });
+    sections[1].querySelector(".eyebrow").textContent = t.eyebrow[2];
+    sections[1].querySelector("h2").textContent = t.levelsTitle;
+    sections[1].querySelector(".sectionhead p").textContent = t.levelsIntro;
+    $(".level").forEach((el,i) => { el.querySelector("strong").textContent=t.levels[i][0];el.querySelector("span").textContent=t.levels[i][1]; });
+    sections[2].querySelector(".eyebrow").textContent = t.eyebrow[3];
+    sections[2].querySelector("h2").textContent = t.screensTitle;
+    sections[2].querySelector(".sectionhead p").textContent = t.screensIntro;
+    $(".shotcap").forEach((el,i) => setText(el,t.captions[i]));
+    sections[3].querySelector(".eyebrow").textContent = t.eyebrow[4];
+    sections[3].querySelector("h2").textContent = t.languagesTitle;
+    sections[3].querySelector(".sectionhead p").textContent = t.languagesIntro;
+    $(".cta h2").textContent = t.ctaTitle;
+    $(".cta p").textContent = t.ctaIntro;
+    $(".cta a").textContent = t.ctaButton;
+    toggle.querySelector("span").textContent = lang.toUpperCase();
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded","false");
+    try { localStorage.setItem("sudoku-universe-language",lang); } catch (_) {}
+  }
+  toggle.addEventListener("click", () => {
+    menu.hidden = !menu.hidden;
+    toggle.setAttribute("aria-expanded",String(!menu.hidden));
+  });
+  menu.querySelectorAll("button").forEach(button => button.addEventListener("click",() => applyLanguage(button.dataset.language)));
+  document.addEventListener("click",event => {
+    if (!event.target.closest(".language-switch")) {
+      menu.hidden = true;
+      toggle.setAttribute("aria-expanded","false");
+    }
+  });
+  let preferred = "vi";
+  try { preferred = localStorage.getItem("sudoku-universe-language") || (navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en"); } catch (_) {}
+  applyLanguage(translations[preferred] ? preferred : "en");
+})();
+</script></body></html>
