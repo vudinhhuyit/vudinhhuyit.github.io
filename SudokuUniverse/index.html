@@ -156,7 +156,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
     document.querySelector('meta[name="description"]').content = t.meta;
     document.title = t.title;
     $$(".navlinks > a").forEach((el,i) => setText(el,t.nav[i]));
-    $(".hero .eyebrow")[0].textContent = t.eyebrow[0];
+    $(".hero .eyebrow").textContent = t.eyebrow[0];
     $(".hero h1").innerHTML = t.heroTitle;
     $(".lead").textContent = t.lead;
     $$(".actions a").forEach((el,i) => setText(el,t.buttons[i]));
