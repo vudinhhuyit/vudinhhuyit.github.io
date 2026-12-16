@@ -176,6 +176,10 @@
   .links a:hover { background: var(--bg-soft); }
   .links a.go { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .links a.go:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .links .pending {
+    font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: default;
+    border: 1px dashed var(--line); background: var(--accent-soft); color: var(--accent-strong);
+  }
 
   /* Contact */
   .contact { color: #fff; text-align: center; }
@@ -320,13 +324,13 @@
           <div class="p-head">
             <img class="app-icon" src="assets/icons/game-hub.png" alt="" width="64" height="64" loading="lazy">
             <div>
-              <h3>2D Game Hub</h3>
+              <h3>Game Hub</h3>
               <div class="sub" data-i18n="hub.sub">Tuyển tập nhiều game trong một app</div>
             </div>
           </div>
           <p data-i18n="hub.desc">Một app chứa cả bộ sưu tập game 2D của tôi: Red Ball, Sugar Draw, Capy Around the World, Colorful Penguins, Snoring, Candy Thieves, Home Sheep Home… Cài một lần, chơi tất cả.</p>
           <div class="tags"><span class="tag live" data-i18n="hub.live">● Đã có trên App Store</span><span class="tag" data-i18n="hub.t0">Nhiều game</span><span class="tag" data-i18n="hub.t1">iPhone & iPad</span></div>
-          <div class="links"><a class="go" href="https://apps.apple.com/vn/app/2d-game-hub/id6831881081" target="_blank" rel="noopener" data-i18n="tw.download">Tải trên App Store</a></div>
+          <div class="links"><a class="go" href="https://apps.apple.com/vn/app/2d-game-hub/id6831881081" target="_blank" rel="noopener" data-i18n="tw.download">Tải trên App Store</a><span class="pending" data-i18n="common.soonPlay">Sắp ra mắt trên Google Play</span></div>
         </article>
         <article class="project reveal">
           <div class="p-head">
@@ -338,7 +342,7 @@
           </div>
           <p data-i18n="su.desc">Trải nghiệm 9 chế độ Sudoku 9×9: Classic và 8 biến thể logic gồm Diagonal, Thermo, Killer, Anti-Knight, Anti-King, Windoku, Non-Consecutive và Odd-Even. Chinh phục 4 cấp độ Easy, Medium, Hard, Expert; chơi bằng 20 ngôn ngữ: English, 简体中文, 繁體中文, हिन्दी, Español, العربية, Français, Português, Português (Brasil), Bahasa Indonesia, Tiếng Việt, 한국어, 日本語, Русский, Deutsch, Italiano, Türkçe, ไทย, Polski và Nederlands. Rèn tư duy với gợi ý logic từng bước, thử thách Daily Challenge, theo dõi chuỗi chơi trong Puzzle Passport và thống kê cá nhân. Hỗ trợ chơi offline, không cần tài khoản.</p>
           <div class="tags"><span class="tag live" data-i18n="su.live">● Đã có trên App Store</span><span class="tag" data-i18n="su.t1">Puzzle</span><span class="tag" data-i18n="su.t2">Thử thách hằng ngày</span></div>
-          <div class="links"><a class="go" href="SudokuUniverse/" data-i18n="su.about">Giới thiệu</a><a href="https://apps.apple.com/app/id6840504148" target="_blank" rel="noopener" data-i18n="tw.download">Tải trên App Store</a></div>
+          <div class="links"><a class="go" href="SudokuUniverse/" data-i18n="su.about">Giới thiệu</a><a href="https://apps.apple.com/app/id6840504148" target="_blank" rel="noopener" data-i18n="tw.download">Tải trên App Store</a><span class="pending" data-i18n="common.soonPlay">Sắp ra mắt trên Google Play</span></div>
         </article>
         <article class="project reveal">
           <div class="p-head">
@@ -668,6 +672,7 @@
     'lv.tag4': 'Widgets',
     'lv.tag5': 'Free, no ads',
     'common.more': 'Learn more',
+    'common.soonPlay': 'Coming soon on Google Play',
     'rv1.sub': 'The red ball’s adventure',
     'rv1.desc': 'A physics platformer with 12 hand-crafted levels: roll and bounce the red ball, ride lifts, cars and springboards, and dodge swinging axes and sharp spikes.',
     'rv1.t0': '● On the App Store',
