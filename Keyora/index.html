@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7ff">
+<meta name="description" content="Keyora — bàn phím Android kiểu iPhone: gõ Telex và tiếng Anh, kiểm tra chính tả, emoji và tạo sticker từ ảnh. Tải APK miễn phí.">
+<meta property="og:title" content="Keyora — Bàn phím quen tay cho Android">
+<meta property="og:description" content="Gõ Telex và tiếng Anh, kiểm tra chính tả, emoji và tạo sticker từ ảnh. Không quảng cáo, không xin quyền Internet.">
+<meta property="og:image" content="https://vudinhhuyit.github.io/Keyora/assets/feature-graphic.jpg">
+<link rel="icon" href="assets/app-icon.png">
+<title>Keyora — Bàn phím quen tay cho Android</title>
+<style>
+:root{--blue:#2f6ef0;--blue2:#e6eeff;--violet:#7b5cf0;--ink:#141a2e;--muted:#5f6880;--line:#e1e7f3;--paper:#fff;--bg:#f4f7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;background:#f4f7ffee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:-.5px;display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:36px;height:36px;border-radius:9px}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--blue)}
+.hero{padding:70px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(40px,5.6vw,64px);line-height:1.04;letter-spacing:-2.4px;margin:14px 0 20px}.lead{font-size:19px;color:var(--muted);max-width:560px;margin:0}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;align-items:center}.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:750}
+.primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 22px #2f6ef040}.primary:hover{filter:brightness(1.06)}.secondary{background:#fff;border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}.fileinfo{color:var(--muted);font-size:13px;margin-top:12px}
+.heroimg{width:100%;border-radius:22px;box-shadow:0 22px 60px #1d3c8a26}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0 60px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--blue);line-height:1.3}.stat span{color:var(--muted);font-size:13px}
+section{padding:50px 0}.sectionhead{text-align:center;max-width:680px;margin:0 auto 30px}.sectionhead h2{font-size:34px;letter-spacing:-1px;line-height:1.15;margin:8px 0}.sectionhead p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}.card .ico{font-size:26px}.card h3{margin:6px 0;font-size:18px}.card ul{color:var(--muted);margin:0;padding-left:18px;font-size:14px}.card li+li{margin-top:4px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery figure{margin:0}.shot{width:100%;border-radius:15px;border:1px solid var(--line);background:#fff;display:block}.shotcap{font-weight:750;margin:8px 0 0;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue2);color:var(--blue);font-weight:800;margin-bottom:10px}.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14px}
+.cta{background:linear-gradient(135deg,#e7efff,#efe9ff);border:1px solid #d6e0f7;border-radius:24px;padding:38px;text-align:center}.cta h2{margin:0 0 8px;font-size:30px}.cta p{color:var(--muted);margin:0 0 20px}.cta .actions{justify-content:center}
+.notes{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:13px}.notes code{font-size:12px;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.language-switch{position:relative}.language-toggle{font:inherit;font-weight:750;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer}.language-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:155px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #1d3c8a1b;z-index:10}.language-menu[hidden]{display:none}.language-menu button{display:block;width:100%;padding:9px 10px;text-align:left;background:transparent;border:0;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.language-menu button:hover{background:var(--blue2)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:46px 0 26px;gap:28px}.stats{grid-template-columns:1fr 1fr;margin-bottom:24px}.grid,.steps{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}}
+@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.grid,.steps{grid-template-columns:1fr}.navlinks a:nth-child(1),.navlinks a:nth-child(3){display:none}.heroimg{border-radius:16px}.cta{padding:28px 18px}.language-toggle{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#top"><img src="assets/app-icon.png" alt="">Keyora</a>
+<div class="navlinks"><a href="#features" data-i18n="nav.features">Tính năng</a><a href="#screens" data-i18n="nav.screens">Hình ảnh</a><a href="#install" data-i18n="nav.install">Cài đặt</a><a href="#download" data-i18n="nav.download">Tải xuống</a>
+<div class="language-switch"><button class="language-toggle" type="button" aria-label="Chọn ngôn ngữ / Language" aria-expanded="false">🌐 <span>VI</span> <span aria-hidden="true">▾</span></button><div class="language-menu" hidden><button type="button" data-language="vi">🇻🇳 Tiếng Việt</button><button type="button" data-language="en">🇬🇧 English</button></div></div></div>
+</nav></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow" data-i18n="hero.eyebrow">Bàn phím cho Android</div>
+<h1 data-i18n-html="hero.title">Gõ quen tay,<br>mượt mà.</h1>
+<p class="lead" data-i18n="hero.lead">Keyora mang cảm giác gõ phím kiểu iPhone sang Android: cùng hình dáng phím, khoảng cách và hàng phím dưới cùng. Gõ Telex và tiếng Anh, kiểm tra chính tả, emoji và tạo sticker từ ảnh của bạn.</p>
+<div class="actions">
+<a class="btn primary apk-link" href="Keyora-1.0.0.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="btn.apk">Tải APK</span></a>
+<a class="btn secondary" href="#install" data-i18n="btn.how">Cách cài đặt ↓</a>
+</div>
+<div class="fileinfo" data-i18n="file.info">Phiên bản 1.0.0 · 2,9 MB · Android 8.0 trở lên · Miễn phí</div>
+</div>
+<img class="heroimg" src="assets/feature-graphic.jpg" alt="Keyora, bàn phím cho Android" width="1024" height="500">
+</div>
+
+<div class="stats">
+<div class="stat"><strong>Telex</strong><span data-i18n="stat.0">Tiếng Việt & English</span></div>
+<div class="stat"><strong>0</strong><span data-i18n="stat.1">Quảng cáo</span></div>
+<div class="stat"><strong data-i18n="stat.2v">Không</strong><span data-i18n="stat.2">Xin quyền Internet</span></div>
+<div class="stat"><strong>2,9 MB</strong><span data-i18n="stat.3">Dung lượng APK</span></div>
+</div>
+
+<section id="features"><div class="sectionhead"><div class="eyebrow" data-i18n="feat.eyebrow">Mọi thứ bạn cần để gõ</div><h2 data-i18n="feat.title">Quen thuộc ngay từ lần chạm đầu.</h2><p data-i18n="feat.intro">Ngón tay bạn đã biết phím nằm ở đâu, Keyora lo phần còn lại.</p></div>
+<div class="grid">
+<div class="card"><div class="ico">⌨️</div><h3 data-i18n="f0.t">Gõ phím</h3><ul data-i18n-list="f0.l"><li>Bố cục QWERTY, trang 123 và #+=, bàn phím số và bàn phím điện thoại</li><li>Tiếng Việt (Telex) và tiếng Anh, đổi bằng phím quả địa cầu</li><li>Giữ phím để chọn ký tự khác, giữ dấu cách rồi trượt để di chuyển con trỏ</li><li>Hai lần dấu cách thành dấu chấm, tự viết hoa đầu câu</li></ul></div>
+<div class="card"><div class="ico">✅</div><h3 data-i18n="f1.t">Kiểm tra chính tả</h3><ul data-i18n-list="f1.l"><li>Thanh gợi ý hiện từ đang gõ cùng tối đa hai gợi ý sửa hoặc hoàn tất từ</li><li>Đánh dấu từ gõ sai</li><li>Ô mật khẩu, email, địa chỉ web dùng phím thuần, không ghép dấu</li></ul></div>
+<div class="card"><div class="ico">😄</div><h3 data-i18n="f2.t">Emoji</h3><ul data-i18n-list="f2.l"><li>Emoji theo nhóm, tìm theo tên bằng tiếng Việt và tiếng Anh</li><li>Hàng emoji dùng gần đây</li><li>Tắt hoặc xoá danh sách gần đây bất cứ lúc nào</li></ul></div>
+<div class="card"><div class="ico">🖼️</div><h3 data-i18n="f3.t">Tạo sticker từ ảnh</h3><ul data-i18n-list="f3.l"><li>Chọn ảnh, Keyora tách chủ thể ngay trên máy</li><li>Di chuyển, đổi cỡ, xoay, thêm viền trắng và chữ</li><li>Gửi sticker từ tab Sticker trên trang emoji</li><li>Ảnh gốc không được lưu, chỉ giữ sticker đã làm xong</li></ul></div>
+<div class="card"><div class="ico">🌗</div><h3 data-i18n="f4.t">Giao diện</h3><ul data-i18n-list="f4.l"><li>Sáng, tối hoặc theo máy</li><li>Chỉnh chiều cao bàn phím và cỡ chữ</li><li>Phím phóng to khi chạm, rung và âm thanh phím, đều tuỳ chọn</li><li>Dùng được với TalkBack</li></ul></div>
+<div class="card"><div class="ico">🔒</div><h3 data-i18n="f5.t">Riêng tư từ thiết kế</h3><ul data-i18n-list="f5.l"><li>Không tài khoản, không quảng cáo, không phân tích dữ liệu</li><li>Không xin quyền Internet, nội dung bạn gõ không được gửi đi đâu</li><li>Chỉ lưu cài đặt và emoji gần đây, ngay trên máy</li></ul></div>
+</div></section>
+
+<section id="screens"><div class="sectionhead"><div class="eyebrow" data-i18n="scr.eyebrow">Xem trước</div><h2 data-i18n="scr.title">Keyora trong từng cuộc trò chuyện.</h2></div>
+<div class="gallery">
+<figure><img class="shot" src="assets/phone-1.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.0">Gõ quen tay, mượt mà</figcaption></figure>
+<figure><img class="shot" src="assets/phone-2.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.1">Tiếng Việt Telex & English</figcaption></figure>
+<figure><img class="shot" src="assets/phone-3.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.2">Kiểm tra chính tả</figcaption></figure>
+<figure><img class="shot" src="assets/phone-4.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.3">Emoji bạn hay dùng</figcaption></figure>
+<figure><img class="shot" src="assets/phone-5.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.4">Sticker từ ảnh của bạn</figcaption></figure>
+<figure><img class="shot" src="assets/phone-6.jpg" alt="" width="720" height="1280" loading="lazy"><figcaption class="shotcap" data-i18n="cap.5">Sáng hay tối, tuỳ bạn</figcaption></figure>
+</div></section>
+
+<section id="install"><div class="sectionhead"><div class="eyebrow" data-i18n="ins.eyebrow">Cài đặt trong một phút</div><h2 data-i18n="ins.title">Từ file APK đến bàn phím mới.</h2><p data-i18n="ins.intro">Keyora chưa có trên Google Play, nên bạn cài trực tiếp từ file APK.</p></div>
+<div class="steps">
+<div class="step"><h3 data-i18n="s0.t">Tải và mở file APK</h3><p data-i18n="s0.d">Bấm Tải APK trên điện thoại Android, mở file vừa tải. Nếu Android hỏi, cho phép trình duyệt hoặc trình quản lý file "cài ứng dụng không rõ nguồn gốc", rồi bấm Cài đặt.</p></div>
+<div class="step"><h3 data-i18n="s1.t">Bật Keyora</h3><p data-i18n="s1.d">Mở Keyora, bấm Bắt đầu cài đặt và bật Keyora trong phần cài đặt bàn phím của Android. Android hiện cảnh báo chuẩn cho mọi bàn phím của bên thứ ba.</p></div>
+<div class="step"><h3 data-i18n="s2.t">Chọn Keyora</h3><p data-i18n="s2.d">Chọn Keyora làm bàn phím. Bạn đổi lại hoặc tắt trong cùng phần cài đặt bất cứ lúc nào.</p></div>
+</div></section>
+
+<section id="download"><div class="cta"><h2 data-i18n="cta.title">Sẵn sàng gõ theo cách quen thuộc?</h2><p data-i18n="cta.intro">Miễn phí, không quảng cáo, không mua trong app.</p>
+<div class="actions"><a class="btn primary apk-link" href="Keyora-1.0.0.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="btn.apk2">Tải Keyora APK</span></a>
+<a class="btn secondary" href="#install" data-i18n="btn.how">Cách cài đặt ↓</a></div>
+<div class="fileinfo" data-i18n="file.info">Phiên bản 1.0.0 · 2,9 MB · Android 8.0 trở lên · Miễn phí</div>
+</div>
+<div class="notes"><p><span data-i18n="note.sha">SHA-256 của file APK:</span> <code>60167e56a42366f9d9ca5725e222e721b0174fcbe16f15f2a18d8a3cb3efa4db</code></p><p data-i18n="note.mlkit">Tách chủ thể dùng Google ML Kit qua Google Play services; ảnh được xử lý trên máy, lần đầu Google Play services có thể tải mô hình tách ảnh. Gõ tiếng Việt hiện chỉ có Telex. Keyora là dự án độc lập, không liên kết với Apple. Apple và iPhone là thương hiệu của Apple Inc.</p></div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Keyora · <a href="/">Vũ Đình Huy</a></span><span><a href="mailto:vudinhhuyit@gmail.com">Email</a></span></footer>
+
+<script>
+(() => {
+  const EN = {
+    "meta.title": "Keyora — A familiar keyboard for Android",
+    "meta.desc": "Keyora — an iPhone-style keyboard for Android: Vietnamese Telex and English, spell check, emoji and a sticker maker. Free APK download.",
+    "nav.features": "Features", "nav.screens": "Screenshots", "nav.install": "Install", "nav.download": "Download",
+    "hero.eyebrow": "A keyboard for Android",
+    "hero.title": "Type the way<br>you already know.",
+    "hero.lead": "Keyora brings the iPhone typing feel to Android: the same key shapes, spacing and bottom row. Vietnamese Telex and English, spell check, emoji and stickers made from your own photos.",
+    "btn.apk": "Download APK", "btn.how": "How to install ↓", "btn.apk2": "Download Keyora APK",
+    "file.info": "Version 1.0.0 · 2.9 MB · Android 8.0 or later · Free",
+    "stat.0": "Vietnamese & English", "stat.1": "Ads", "stat.2v": "No", "stat.2": "Internet permission", "stat.3": "APK size",
+    "feat.eyebrow": "Everything you need to type", "feat.title": "Familiar from the first tap.", "feat.intro": "Your thumbs already know where the keys are. Keyora handles the rest.",
+    "f0.t": "Typing", "f0.l": ["QWERTY, 123 and #+= pages, plus a digit pad and a phone pad","Vietnamese (Telex) and English, switched with the globe key","Hold a key for alternate characters, hold Space and slide to move the cursor","Double space types a period, sentences start with a capital"],
+    "f1.t": "Spell check", "f1.l": ["The suggestion strip shows the word you are typing and up to two corrections or completions","Mistyped words are flagged","Password, email and web address fields get plain keys with no composing"],
+    "f2.t": "Emoji", "f2.l": ["Emoji by category, search by name in English and Vietnamese","A recently used row","Turn recents off or clear them any time"],
+    "f3.t": "Sticker maker", "f3.l": ["Pick a photo and Keyora cuts out the subject on your phone","Move, resize, rotate, add a white outline and text","Send stickers from the Stickers tab on the emoji page","Your photo is never saved, only the finished sticker"],
+    "f4.t": "Look and feel", "f4.l": ["Light, dark or follow the phone","Keyboard height and text size","Key popups, vibration and key sound, all optional","Works with TalkBack"],
+    "f5.t": "Private by design", "f5.l": ["No account, no ads, no analytics","No internet permission: what you type is never sent anywhere","Only your settings and recent emoji are stored, on the phone"],
+    "scr.eyebrow": "Preview", "scr.title": "Keyora in every conversation.",
+    "cap.0": "Smooth, familiar typing", "cap.1": "Vietnamese Telex & English", "cap.2": "Spell check", "cap.3": "Your favourite emoji", "cap.4": "Stickers from your photos", "cap.5": "Light or dark, your call",
+    "ins.eyebrow": "Set up in a minute", "ins.title": "From APK to your new keyboard.", "ins.intro": "Keyora is not on Google Play yet, so you install it straight from the APK file.",
+    "s0.t": "Download and open the APK", "s0.d": "Tap Download APK on your Android phone and open the downloaded file. If Android asks, allow your browser or file manager to \"install unknown apps\", then tap Install.",
+    "s1.t": "Turn Keyora on", "s1.d": "Open Keyora, tap Start setup and turn Keyora on in Android's keyboard settings. Android shows its standard warning for every third-party keyboard.",
+    "s2.t": "Choose Keyora", "s2.d": "Choose Keyora as your keyboard. You can switch back or turn it off in the same settings any time.",
+    "cta.title": "Ready to type the familiar way?", "cta.intro": "Free, no ads, no in-app purchases.",
+    "note.sha": "APK SHA-256:",
+    "note.mlkit": "The sticker cutout uses Google ML Kit through Google Play services; the photo is processed on the phone, and Google Play services may download the cutout model the first time. Vietnamese typing is Telex only for now. Keyora is an independent project and is not affiliated with Apple. Apple and iPhone are trademarks of Apple Inc."
+  };
+  const VI = {};
+  document.querySelectorAll("[data-i18n]").forEach(el => VI[el.dataset.i18n] = el.textContent);
+  document.querySelectorAll("[data-i18n-html]").forEach(el => VI[el.dataset.i18nHtml] = el.innerHTML);
+  document.querySelectorAll("[data-i18n-list]").forEach(el => VI[el.dataset.i18nList] = [...el.children].map(li => li.textContent));
+  VI["meta.title"] = document.title;
+  VI["meta.desc"] = document.querySelector('meta[name="description"]').content;
+
+  const toggle = document.querySelector(".language-toggle");
+  const menu = document.querySelector(".language-menu");
+  function apply(lang) {
+    const t = lang === "en" ? EN : VI;
+    document.documentElement.lang = lang;
+    document.title = t["meta.title"];
+    document.querySelector('meta[name="description"]').content = t["meta.desc"];
+    document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = t[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+    document.querySelectorAll("[data-i18n-list]").forEach(el => { const v = t[el.dataset.i18nList]; if (v) [...el.children].forEach((li, i) => li.textContent = v[i]); });
+    toggle.querySelector("span").textContent = lang.toUpperCase();
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    try { localStorage.setItem("keyora-language", lang); } catch (_) {}
+  }
+  toggle.addEventListener("click", () => { menu.hidden = !menu.hidden; toggle.setAttribute("aria-expanded", String(!menu.hidden)); });
+  menu.querySelectorAll("button").forEach(b => b.addEventListener("click", () => apply(b.dataset.language)));
+  document.addEventListener("click", e => { if (!e.target.closest(".language-switch")) { menu.hidden = true; toggle.setAttribute("aria-expanded", "false"); } });
+  let preferred = "vi";
+  try { preferred = localStorage.getItem("keyora-language") || (navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en"); } catch (_) {}
+  apply(preferred === "en" ? "en" : "vi");
+})();
+</script>
+</body>
+</html>
