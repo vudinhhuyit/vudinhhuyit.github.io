@@ -151,6 +151,20 @@
   .grid.three { grid-template-columns: repeat(3, 1fr); margin-top: 20px; }
   .grid + .group-title { margin-top: 44px; }
   .grid.three { margin-top: 0; }
+  /* Collapsible groups (built by the script; without JS every group stays open) */
+  .group + .group { margin-top: 20px; }
+  .group-toggle {
+    width: 100%; margin: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px;
+    transition: border-color .15s, background .15s;
+  }
+  .group-toggle:hover { border-color: color-mix(in srgb, var(--accent-strong) 35%, var(--line)); }
+  .group-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .group-toggle .chev { margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-top: -4px; }
+  .group-toggle[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: 4px; }
+  .group-body { padding-top: 18px; }
+  .group-body[hidden] { display: none; }
+  .group-body .group-desc { margin-top: 0; }
   .project {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 24px; display: flex; flex-direction: column; gap: 14px;
@@ -272,7 +286,7 @@
 <main>
   <section id="projects">
     <div class="wrap">
-      <div class="group-title">📱 <span data-i18n="projects.ios">Ứng dụng iOS</span> <span class="count">2</span></div>
+      <div class="group-title">📱 <span data-i18n="projects.mobile">Ứng dụng mobile</span> <span class="count">3</span></div>
       <div class="grid">
         <article class="project wide reveal">
           <div class="p-head">
@@ -316,10 +330,6 @@
             <a href="/LichVietNam/" data-i18n="common.more">Trang giới thiệu</a>
           </div>
         </article>
-      </div>
-
-      <div class="group-title">🤖 <span data-i18n="projects.android">Ứng dụng Android</span> <span class="count">1</span></div>
-      <div class="grid">
         <article class="project wide reveal">
           <div class="p-head">
             <img class="app-icon" src="assets/icons/keyora.png" alt="Biểu tượng Keyora" data-i18n-alt="ky.icon" width="64" height="64" loading="lazy">
@@ -677,7 +687,7 @@
     'hero.lead': 'App developer. From idea to app.',
     'hero.open': 'Open to new opportunities',
     'hero.location': '📍 Hanoi, Vietnam',
-    'projects.ios': 'iOS apps',
+    'projects.mobile': 'Mobile apps',
     'projects.tools': 'Productivity tools',
     'projects.toolsDesc': 'Small tools I build to work smarter and get more done, at work and in everyday life.',
     'tw.icon': 'Talk Wallet icon',
@@ -756,7 +766,6 @@
     'ct.t0': 'Puzzle',
     'ct.t1': '25 levels',
     'projects.games': 'Games',
-    'projects.android': 'Android apps',
     'ky.icon': 'Keyora icon',
     'ky.sub': 'A familiar keyboard for Android',
     'ky.desc': 'An Android keyboard with the iPhone typing feel: the same key shapes, spacing and bottom row. Vietnamese Telex and English, spell check, searchable emoji and stickers cut out from your photos right on the phone. No account, no ads, no internet permission.',
@@ -816,6 +825,40 @@
   if (!initial) { try { initial = localStorage.getItem('lang'); } catch (e) {} }
   if (!initial) initial = (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en';
   setLang(initial);
+
+  // Collapsible project groups, collapsed by default
+  document.querySelectorAll('#projects .group-title').forEach((title, i) => {
+    const group = document.createElement('div');
+    group.className = 'group';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'group-title group-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    const body = document.createElement('div');
+    body.className = 'group-body';
+    body.id = 'group-body-' + i;
+    body.hidden = true;
+    btn.setAttribute('aria-controls', body.id);
+    title.before(group);
+    let next = title.nextElementSibling;
+    while (next && !next.classList.contains('group-title')) {
+      const after = next.nextElementSibling;
+      body.appendChild(next);
+      next = after;
+    }
+    while (title.firstChild) btn.appendChild(title.firstChild);
+    const chev = document.createElement('span');
+    chev.className = 'chev';
+    chev.setAttribute('aria-hidden', 'true');
+    btn.appendChild(chev);
+    title.remove();
+    group.append(btn, body);
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+    });
+  });
 
   // Reveal on scroll
   const items = document.querySelectorAll('.reveal');
