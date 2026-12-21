@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic Book Boy – Support & Privacy</title>
+<meta name="description" content="Comic Book Boy – Cậu bé mê truyện tranh. Support and privacy policy for the Comic Book Boy iOS game.">
+<style>
+  :root {
+    --bg: #f4f8fd;
+    --card: #ffffff;
+    --text: #1d2733;
+    --muted: #5b6878;
+    --accent: #e8590c;
+    --sky: #1d78d6;
+    --line: #dde6f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1620;
+      --card: #18222f;
+      --text: #e7edf4;
+      --muted: #9aa8b8;
+      --accent: #ff7a2f;
+      --sky: #5aa9f5;
+      --line: #273444;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    position: relative;
+    background: linear-gradient(180deg, #19c3ea, #9cecfb);
+    color: #fff;
+    padding: 56px 16px 40px;
+    text-align: center;
+  }
+  header img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  header h1 { margin: 16px 0 4px; font-size: 32px; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+  header p { margin: 0; opacity: .95; }
+
+  .lang-switch { position: absolute; top: 16px; right: 16px; }
+  .lang-switch select {
+    appearance: none; -webkit-appearance: none;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230d7f9c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color: #0d7f9c; font: 600 14px/1 inherit; font-family: inherit;
+    padding: 10px 36px 10px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .lang-switch select:focus-visible { outline: 3px solid rgba(255,255,255,.8); outline-offset: 2px; }
+
+  nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  nav a {
+    color: #fff; text-decoration: none; font-weight: 600;
+    padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.18);
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; margin-top: 24px; scroll-margin-top: 16px;
+  }
+  h2 { margin-top: 0; font-size: 24px; }
+  h3 { margin-bottom: 4px; font-size: 18px; }
+  a { color: var(--sky); }
+  .muted { color: var(--muted); font-size: 14px; }
+  /* The support e-mail button is hidden on purpose (the address is still in the Privacy Policy). */
+  .contact { display: none !important; }
+  .contact-unused {
+    display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 10px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+    word-break: break-all;
+  }
+  .download { text-align: center; }
+  .store-btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 4px;
+    padding: 12px 22px; border-radius: 12px; background: #000; color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 17px;
+    border: 1px solid #555;
+  }
+  .store-btn small { display: block; font-size: 11px; font-weight: 400; opacity: .85; line-height: 1.1; }
+  .store-btn span.label { text-align: left; line-height: 1.2; }
+  .qr { display: block; margin: 20px auto 8px; width: 168px; height: 168px; padding: 12px; background: #fff; border-radius: 12px; image-rendering: pixelated; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 32px; }
+
+  /* Only the selected language is shown. */
+  [data-lang] { display: none; }
+  html[lang="en"] [data-lang="en"], html[lang="vi"] [data-lang="vi"], html[lang="ja"] [data-lang="ja"], html[lang="zh"] [data-lang="zh"], html[lang="ko"] [data-lang="ko"], html[lang="es"] [data-lang="es"], html[lang="ru"] [data-lang="ru"] { display: revert; }
+</style>
+<script>
+  // Pick the language before first paint: ?lang= > saved choice > browser language.
+  (function () {
+    var supported = ["en", "vi", "ja", "zh", "ko", "es", "ru"];
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (supported.indexOf(lang) < 0) {
+      try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; }
+    }
+    if (supported.indexOf(lang) < 0) {
+      var nav = (navigator.language || "en").toLowerCase().slice(0, 2);
+      lang = supported.indexOf(nav) >= 0 ? nav : "en";
+    }
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+<header>
+  <div class="lang-switch">
+    <select id="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="ja">日本語</option>
+      <option value="zh">简体中文</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="ru">Русский</option>
+    </select>
+  </div>
+  <img src="icon.png" alt="Comic Book Boy">
+  <h1>Comic Book Boy</h1>
+  <p data-lang="en">Collect comics, become a hero</p>
+  <p data-lang="vi">Nhặt truyện, hoá siêu anh hùng</p>
+  <p data-lang="ja">コミックを集めてヒーローに変身</p>
+  <p data-lang="zh">收集漫画，变身英雄</p>
+  <p data-lang="ko">만화책을 모아 히어로로 변신</p>
+  <p data-lang="es">Cómics que te hacen héroe</p>
+  <p data-lang="ru">Собери комиксы, стань героем</p>
+  <nav>
+    <a href="#about"><span data-lang="en">About</span><span data-lang="vi">Giới thiệu</span><span data-lang="ja">紹介</span><span data-lang="zh">介绍</span><span data-lang="ko">소개</span><span data-lang="es">Acerca de</span><span data-lang="ru">О игре</span></a>
+    <a href="#support"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span><span data-lang="ja">サポート</span><span data-lang="zh">支持</span><span data-lang="ko">지원</span><span data-lang="es">Soporte</span><span data-lang="ru">Поддержка</span></a>
+    <a href="#privacy"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Quyền riêng tư</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span><span data-lang="ko">개인정보 처리방침</span><span data-lang="es">Política de privacidad</span><span data-lang="ru">Политика конфиденциальности</span></a>
+  </nav>
+</header>
+
+<main>
+  <!-- About: the App Store description -->
+  <section id="about">
+    <div data-lang="en">
+      <h2>About</h2>
+      <p><strong>Comic Book Boy – the boy who loves comic books!</strong></p>
+      <p>Burglars have broken into Boy&#x27;s room and stolen his whole comic book collection! Boy pulls on his mask and sets out to get every single issue back, and when he finds a comic he turns into the super hero on its cover.</p>
+      <p>Run, jump and fight through 36 hand-drawn platformer levels, from the sunny forest to the Mega Mall and the Super Secret Lair.</p>
+      <h3>Three Super Heroes</h3>
+      <ul>
+        <li>Amazing Man flies and zaps burglars with heat vision</li>
+        <li>Blizzard Boy freezes enemies solid with his ice blast</li>
+        <li>Kid Lightning dashes through anything in his way</li>
+      </ul>
+      <p>Each level hands you a different hero, so every level plays a little differently.</p>
+      <h3>Features</h3>
+      <ul>
+        <li>36 single-screen levels in three areas: the Forest, the Mega Mall and the Secret Lair</li>
+        <li>Six kinds of burglars: walkers, pogo jumpers, bomb throwers, slingshot shooters and angry ragers</li>
+        <li>Three boss fights: the Human Volcano, Slob and Mom in her flying vacuum cleaner</li>
+        <li>Trampolines, mushrooms, slopes and forcefield doors that only a super hero can break</li>
+        <li>Beat the clock to earn 1, 2 or 3 stars on every level</li>
+        <li>Level map to replay any unlocked level and improve your times</li>
+        <li>Comfortable on-screen controls for iPhone and iPad</li>
+        <li>Free to play. Optional one-time upgrades: Pro removes the ads between levels, Premium removes all ads and the replay limit</li>
+      </ul>
+      <p>Can you win back all the comics?</p>
+    </div>
+
+    <div data-lang="vi">
+      <h2>Giới thiệu</h2>
+      <p><strong>Comic Book Boy – Cậu bé mê truyện tranh!</strong></p>
+      <p>Bọn trộm đã đột nhập vào phòng Boy và lấy mất toàn bộ bộ sưu tập truyện tranh của cậu! Boy đeo mặt nạ lên đường đòi lại từng cuốn, và mỗi khi nhặt được một cuốn truyện, cậu hoá thân thành siêu anh hùng trên trang bìa.</p>
+      <p>Chạy, nhảy và chiến đấu qua 36 màn chơi đi cảnh vẽ tay, từ khu rừng đầy nắng tới trung tâm thương mại Mega Mall và Hang Bí Mật Siêu Cấp.</p>
+      <h3>Ba Siêu Anh Hùng</h3>
+      <ul>
+        <li>Amazing Man biết bay và bắn tia nhiệt hạ gục kẻ trộm</li>
+        <li>Blizzard Boy đóng băng kẻ địch bằng tia băng</li>
+        <li>Kid Lightning lao nhanh như chớp xuyên qua mọi thứ cản đường</li>
+      </ul>
+      <p>Mỗi màn chơi trao cho bạn một siêu anh hùng khác nhau nên mỗi màn đều có cách chơi riêng.</p>
+      <h3>Tính Năng</h3>
+      <ul>
+        <li>36 màn chơi một màn hình ở ba khu vực: Khu rừng, Mega Mall và Hang Bí Mật</li>
+        <li>Sáu loại kẻ trộm: đi bộ, nhảy cà kheo, ném bom, bắn súng cao su và gã nóng tính</li>
+        <li>Ba trận đấu trùm: Human Volcano, Slob và Mẹ trên chiếc máy hút bụi bay</li>
+        <li>Bạt nhún, nấm nhún, dốc và cánh cửa có lá chắn năng lượng mà chỉ siêu anh hùng mới phá được</li>
+        <li>Đua với thời gian để nhận 1, 2 hoặc 3 sao ở mỗi màn</li>
+        <li>Bản đồ màn chơi để chơi lại bất kỳ màn nào đã mở khoá và cải thiện thành tích</li>
+        <li>Nút điều khiển trên màn hình thoải mái cho iPhone và iPad</li>
+        <li>Miễn phí để chơi. Có hai gói nâng cấp mua một lần: Pro bỏ quảng cáo giữa các màn, Premium bỏ mọi quảng cáo và giới hạn chơi lại</li>
+      </ul>
+      <p>Bạn có giành lại được tất cả truyện tranh không?</p>
+    </div>
+
+    <div data-lang="ja">
+      <h2>紹介</h2>
+      <p><strong>Comic Book Boy – コミック大好き少年！</strong></p>
+      <p>泥棒がBoyの部屋に忍び込み、大切なコミックコレクションを全部盗んでしまった！Boyはマスクをかぶり、1冊残らず取り返しに出発。コミックを見つけるたび、表紙のスーパーヒーローに変身できる。</p>
+      <p>晴れた森からMega Mall、そして秘密のアジトまで、手描きの全36ステージを走って、跳んで、戦おう。</p>
+      <h3>3人のスーパーヒーロー</h3>
+      <ul>
+        <li>Amazing Manは空を飛び、ヒートビジョンで泥棒を撃退</li>
+        <li>Blizzard Boyはアイスブラストで敵をカチカチに凍らせる</li>
+        <li>Kid Lightningは行く手をはばむものを突き抜けてダッシュ</li>
+      </ul>
+      <p>ステージごとにヒーローが変わるので、毎回少しずつ違った遊び方が楽しめる。</p>
+      <h3>特徴</h3>
+      <ul>
+        <li>3つのエリア（森、Mega Mall、秘密のアジト）に広がる、1画面完結の全36ステージ</li>
+        <li>6種類の泥棒：歩く泥棒、ホッピング泥棒、爆弾投げ、パチンコ撃ち、怒りんぼ</li>
+        <li>3つのボス戦：Human Volcano、Slob、空飛ぶ掃除機に乗ったMom</li>
+        <li>トランポリン、キノコ、坂道、そしてスーパーヒーローにしか壊せないバリア付きのドア</li>
+        <li>タイムを縮めて、各ステージでスターを1〜3個ゲット</li>
+        <li>解放したステージを選んでやり直し、タイム更新に挑戦できるステージマップ</li>
+        <li>iPhoneとiPadで遊びやすい画面上のコントローラー</li>
+        <li>無料でプレイ可能。買い切りのアップグレードが2種類：Proはステージ間の広告を削除、Premiumはすべての広告とリプレイ制限を削除</li>
+      </ul>
+      <p>盗まれたコミックを全部取り戻せるかな？</p>
+    </div>
+
+    <div data-lang="zh">
+      <h2>介绍</h2>
+      <p><strong>Comic Book Boy – 爱漫画的男孩！</strong></p>
+      <p>小偷闯进了 Boy 的房间，偷走了他全部的漫画书收藏！Boy 戴上面具出发，要把每一本都夺回来。每找到一本漫画，他就会变身成封面上的超级英雄。</p>
+      <p>从阳光明媚的森林到 Mega Mall，再到超级秘密基地，在 36 个手绘平台关卡中奔跑、跳跃、战斗。</p>
+      <h3>三位超级英雄</h3>
+      <ul>
+        <li>Amazing Man 会飞行，用热视线击退小偷</li>
+        <li>Blizzard Boy 用冰冻射线把敌人冻成冰块</li>
+        <li>Kid Lightning 能冲刺穿过挡路的一切</li>
+      </ul>
+      <p>每一关会给你不同的英雄，所以每一关的玩法都略有不同。</p>
+      <h3>游戏特色</h3>
+      <ul>
+        <li>36 个单屏关卡，分布在三个区域：森林、Mega Mall 和秘密基地</li>
+        <li>六种小偷：步行者、弹跳者、投弹手、弹弓手和暴脾气</li>
+        <li>三场首领战：Human Volcano、Slob，以及驾驶飞行吸尘器的 Mom</li>
+        <li>蹦床、蘑菇、斜坡，还有只有超级英雄才能破除的护盾之门</li>
+        <li>挑战时间，每关可获得 1、2 或 3 颗星</li>
+        <li>关卡地图可重玩任何已解锁的关卡，刷新你的最佳用时</li>
+        <li>适合 iPhone 和 iPad 的舒适屏幕操控</li>
+        <li>免费游玩。可选一次性升级：Pro 去除关卡间广告，Premium 去除所有广告和重玩次数限制</li>
+      </ul>
+      <p>你能夺回所有漫画书吗？</p>
+    </div>
+
+    <div data-lang="ko">
+      <h2>소개</h2>
+      <p><strong>Comic Book Boy – 만화책을 사랑하는 소년!</strong></p>
+      <p>도둑들이 Boy의 방에 들어와 소중한 만화책 컬렉션을 몽땅 훔쳐 갔어요! Boy는 마스크를 쓰고 한 권도 빠짐없이 되찾으러 길을 떠납니다. 만화책을 찾을 때마다 표지 속 슈퍼히어로로 변신해요.</p>
+      <p>햇살 가득한 숲에서 Mega Mall, 그리고 비밀 아지트까지, 손으로 그린 36개 스테이지를 달리고, 뛰고, 싸우세요.</p>
+      <h3>세 명의 슈퍼히어로</h3>
+      <ul>
+        <li>Amazing Man은 하늘을 날며 히트 비전으로 도둑을 쓰러뜨려요</li>
+        <li>Blizzard Boy는 얼음 광선으로 적을 꽁꽁 얼려요</li>
+        <li>Kid Lightning은 앞을 가로막는 모든 것을 뚫고 돌진해요</li>
+      </ul>
+      <p>스테이지마다 다른 히어로가 주어져서, 매 스테이지가 조금씩 다르게 플레이돼요.</p>
+      <h3>특징</h3>
+      <ul>
+        <li>숲, Mega Mall, 비밀 아지트 세 지역에 펼쳐진 한 화면짜리 36개 스테이지</li>
+        <li>여섯 종류의 도둑: 걸어 다니는 도둑, 통통 뛰는 도둑, 폭탄 투척범, 새총 사수, 불같이 화내는 도둑</li>
+        <li>세 번의 보스전: Human Volcano, Slob, 날아다니는 청소기를 탄 Mom</li>
+        <li>트램펄린, 버섯, 비탈길, 그리고 슈퍼히어로만 부술 수 있는 보호막 문</li>
+        <li>기록을 단축해 스테이지마다 별 1~3개 획득</li>
+        <li>열린 스테이지를 다시 플레이하며 기록을 갱신할 수 있는 스테이지 지도</li>
+        <li>iPhone과 iPad에서 편하게 쓰는 화면 속 컨트롤러</li>
+        <li>무료로 플레이. 일회성 업그레이드 선택 가능: Pro는 스테이지 사이 광고 제거, Premium은 모든 광고와 다시 하기 제한 제거</li>
+      </ul>
+      <p>훔쳐 간 만화책을 모두 되찾을 수 있을까요?</p>
+    </div>
+
+    <div data-lang="es">
+      <h2>Acerca de</h2>
+      <p><strong>Comic Book Boy – ¡el chico que ama los cómics!</strong></p>
+      <p>¡Unos ladrones se han colado en la habitación de Boy y le han robado toda su colección de cómics! Boy se pone la máscara y sale a recuperar todos los números, y cada vez que encuentra un cómic se transforma en el superhéroe de su portada.</p>
+      <p>Corre, salta y lucha a lo largo de 36 niveles de plataformas dibujados a mano, desde el bosque soleado hasta el Mega Mall y la Súper Guarida Secreta.</p>
+      <h3>Tres superhéroes</h3>
+      <ul>
+        <li>Amazing Man vuela y derrota a los ladrones con visión de calor</li>
+        <li>Blizzard Boy congela a los enemigos con su rayo de hielo</li>
+        <li>Kid Lightning se lanza a toda velocidad contra todo lo que se cruce en su camino</li>
+      </ul>
+      <p>Cada nivel te da un héroe distinto, así que cada nivel se juega un poco diferente.</p>
+      <h3>Características</h3>
+      <ul>
+        <li>36 niveles de una sola pantalla en tres zonas: el Bosque, el Mega Mall y la Guarida Secreta</li>
+        <li>Seis tipos de ladrones: caminantes, saltarines, lanzabombas, tiradores de tirachinas y furiosos</li>
+        <li>Tres combates contra jefes: el Human Volcano, Slob y Mom en su aspiradora voladora</li>
+        <li>Trampolines, setas, pendientes y puertas con campo de fuerza que solo un superhéroe puede romper</li>
+        <li>Supera el reloj para conseguir 1, 2 o 3 estrellas en cada nivel</li>
+        <li>Mapa de niveles para repetir cualquier nivel desbloqueado y mejorar tus tiempos</li>
+        <li>Controles en pantalla cómodos para iPhone y iPad</li>
+        <li>Gratis para jugar. Mejoras opcionales de pago único: Pro quita los anuncios entre niveles y Premium quita todos los anuncios y el límite de repeticiones</li>
+      </ul>
+      <p>¿Podrás recuperar todos los cómics?</p>
+    </div>
+
+    <div data-lang="ru">
+      <h2>О игре</h2>
+      <p><strong>Comic Book Boy – мальчик, который любит комиксы!</strong></p>
+      <p>Воры пробрались в комнату Boy и украли всю его коллекцию комиксов! Boy надевает маску и отправляется возвращать каждый выпуск, а найдя комикс, превращается в супергероя с его обложки.</p>
+      <p>Бегайте, прыгайте и сражайтесь на 36 нарисованных вручную уровнях — от солнечного леса до Mega Mall и Сверхсекретного логова.</p>
+      <h3>Три супергероя</h3>
+      <ul>
+        <li>Amazing Man летает и побеждает воров тепловым зрением</li>
+        <li>Blizzard Boy намертво замораживает врагов ледяным лучом</li>
+        <li>Kid Lightning рывком проносится сквозь всё, что встанет на пути</li>
+      </ul>
+      <p>На каждом уровне вам достаётся другой герой, поэтому каждый уровень играется немного по-своему.</p>
+      <h3>Особенности</h3>
+      <ul>
+        <li>36 уровней на одном экране в трёх локациях: Лес, Mega Mall и Тайное логово</li>
+        <li>Шесть видов воров: ходоки, прыгуны на пого-стике, бомбометатели, стрелки из рогатки и злюки</li>
+        <li>Три битвы с боссами: Human Volcano, Slob и Mom на летающем пылесосе</li>
+        <li>Батуты, грибы, склоны и двери с силовым щитом, который может разрушить только супергерой</li>
+        <li>Побейте время и получите 1, 2 или 3 звезды на каждом уровне</li>
+        <li>Карта уровней: перепроходите любой открытый уровень и улучшайте время</li>
+        <li>Удобное экранное управление для iPhone и iPad</li>
+        <li>Бесплатно. Разовые улучшения по желанию: Pro убирает рекламу между уровнями, Premium — всю рекламу и лимит попыток</li>
+      </ul>
+      <p>Сможете ли вы вернуть все комиксы?</p>
+    </div>
+  </section>
+
+  <!-- Support -->
+  <section id="support">
+    <div data-lang="en">
+      <h2>Support</h2>
+      <p>Need help with Comic Book Boy, found a bug, or have a suggestion? Send us an email and we will get back to you as soon as we can.</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">Please include your device model and iOS / iPadOS version.</p>
+
+      <h3>How do I play?</h3>
+      <p>Use the ◀ ▶ buttons at the bottom left to run and ▲ to jump (hold it to jump higher). Collect the comic books and avoid the burglars. When you pick up a comic you turn into a super hero; the ✦ button uses the hero&#x27;s power.</p>
+
+      <h3>What do the heroes do?</h3>
+      <p><em>Amazing Man</em> flies (hold ▲ to rise, ▼ to dive) and ✦ shoots heat vision, which defeats a burglar. <em>Blizzard Boy</em> jumps like Boy and ✦ fires an ice blast that freezes a burglar; hit a frozen burglar again to shatter it. <em>Kid Lightning</em> runs fast and ✦ makes him dash through enemies.</p>
+
+      <h3>What happens when I get hit?</h3>
+      <p>As a hero you turn back into Boy and are protected for a moment. If Boy himself is hit, the level restarts.</p>
+
+      <h3>How do I finish a level?</h3>
+      <p>Defeat every burglar, then touch the door as a hero to break its forcefield and tap ▼ while standing in the open door. In the three boss levels (12, 24 and 36) defeat the boss instead.</p>
+
+      <h3>How do stars work?</h3>
+      <p>Finishing a level always earns 1 star, with no time limit. Finish within the second target time for 2 stars and within the fastest one for 3 stars; both limits are shown on the finish screen. Your best time of every level is kept, and the level map shows the stars you earned.</p>
+
+      <h3>How do I replay a level or pick another?</h3>
+      <p>On the finish screen use the replay or level-select buttons. The pause button (II) at the top right also offers level select and the title screen, and the circular-arrow button restarts the level.</p>
+
+      <h3>How do I turn the sound off?</h3>
+      <p>Tap the speaker icon at the top right. It switches all sound on or off and the choice is remembered.</p>
+
+      <h3>My progress is gone</h3>
+      <p>Progress is stored only on your device. Deleting the app also deletes your unlocked levels and best times.</p>
+    </div>
+
+    <div data-lang="vi">
+      <h2>Hỗ trợ</h2>
+      <p>Cần trợ giúp, gặp lỗi hoặc có góp ý về Comic Book Boy? Hãy gửi email cho chúng tôi, chúng tôi sẽ phản hồi sớm nhất có thể.</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">Vui lòng ghi kèm tên thiết bị và phiên bản iOS / iPadOS.</p>
+
+      <h3>Chơi như thế nào?</h3>
+      <p>Dùng nút ◀ ▶ ở góc dưới bên trái để chạy và ▲ để nhảy (giữ lâu để nhảy cao hơn). Nhặt các cuốn truyện tranh và tránh bọn trộm. Khi nhặt được truyện, bạn hoá thành siêu anh hùng; nút ✦ dùng sức mạnh của anh hùng đó.</p>
+
+      <h3>Các siêu anh hùng làm được gì?</h3>
+      <p><em>Amazing Man</em> biết bay (giữ ▲ để bay lên, ▼ để lao xuống) và ✦ bắn tia nhiệt hạ gục một tên trộm. <em>Blizzard Boy</em> nhảy như Boy và ✦ bắn tia băng đóng băng tên trộm; bắn thêm một lần vào tên trộm đang đóng băng để làm vỡ. <em>Kid Lightning</em> chạy nhanh và ✦ giúp cậu lao xuyên qua kẻ địch.</p>
+
+      <h3>Bị trúng đòn thì sao?</h3>
+      <p>Hoàn thành một màn chơi luôn được 1 sao, không giới hạn thời gian. Hoàn thành trong mốc thời gian thứ hai được 2 sao và trong mốc nhanh nhất được 3 sao; cả hai mốc đều hiển thị ở màn hình kết thúc. Thời gian tốt nhất của từng màn được lưu lại và bản đồ màn chơi cho thấy số sao bạn đạt được.</p>
+
+      <h3>Làm sao hoàn thành một màn?</h3>
+      <p>Hạ hết bọn trộm, rồi chạm vào cánh cửa khi đang là siêu anh hùng để phá lá chắn năng lượng và chạm ▼ khi đứng trong cửa đã mở. Ở ba màn trùm (12, 24 và 36) hãy đánh bại trùm.</p>
+
+      <h3>Sao hoạt động thế nào?</h3>
+      <p>Mỗi màn có ba mốc thời gian, hiển thị ở màn hình kết thúc: hoàn thành trong mốc chậm nhất được 1 sao, mốc giữa được 2 sao và mốc nhanh nhất được 3 sao. Thời gian tốt nhất của từng màn được lưu lại và bản đồ màn chơi cho thấy số sao bạn đạt được.</p>
+
+      <h3>Làm sao chơi lại hoặc chọn màn khác?</h3>
+      <p>Ở màn hình kết thúc, dùng nút chơi lại hoặc nút chọn màn. Nút tạm dừng (II) ở góc trên bên phải cũng có chọn màn và màn hình chính, còn nút mũi tên tròn chơi lại màn hiện tại.</p>
+
+      <h3>Làm sao tắt âm thanh?</h3>
+      <p>Chạm biểu tượng loa ở góc trên bên phải. Nút này bật hoặc tắt toàn bộ âm thanh và lựa chọn được ghi nhớ.</p>
+
+      <h3>Tiến trình của tôi bị mất</h3>
+      <p>Tiến trình chỉ được lưu trên thiết bị của bạn. Xoá ứng dụng cũng sẽ xoá các màn đã mở khoá và thời gian tốt nhất.</p>
+    </div>
+
+    <div data-lang="ja">
+      <h2>サポート</h2>
+      <p>Comic Book Boyについてのお困りごと、不具合、ご提案はメールでお知らせください。できるだけ早くお返事します。</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">お使いの機種名とiOS / iPadOSのバージョンを添えてください。</p>
+
+      <h3>遊び方は？</h3>
+      <p>左下の◀ ▶ボタンで走り、▲でジャンプします（長押しでより高く）。コミックを集めて泥棒を避けましょう。コミックを拾うとスーパーヒーローに変身し、✦ボタンでヒーローの力を使えます。</p>
+
+      <h3>ヒーローには何ができる？</h3>
+      <p><em>Amazing Man</em>は空を飛べ（▲で上昇、▼で急降下）、✦でヒートビジョンを撃って泥棒を倒します。<em>Blizzard Boy</em>はBoyと同じようにジャンプし、✦のアイスブラストで泥棒を凍らせます。凍った泥棒にもう一度当てると砕けます。<em>Kid Lightning</em>は足が速く、✦で敵を突き抜けてダッシュします。</p>
+
+      <h3>ダメージを受けたら？</h3>
+      <p>ヒーローの時はBoyに戻り、しばらく無敵になります。Boy自身がダメージを受けるとステージをやり直します。</p>
+
+      <h3>ステージのクリア方法は？</h3>
+      <p>泥棒を全員倒し、ヒーローの姿でドアに触れてバリアを壊し、開いたドアの前で▼をタップします。ボスステージ（12、24、36）ではボスを倒します。</p>
+
+      <h3>スターの仕組みは？</h3>
+      <p>ステージをクリアすれば、時間制限なしで必ずスター1個がもらえます。2番目の目標タイム以内でスター2個、いちばん速い目標タイム以内でスター3個です。2つの制限はクリア画面に表示されます。ステージごとのベストタイムは保存され、ステージマップに獲得したスターが表示されます。</p>
+
+      <h3>やり直しや別のステージを選ぶには？</h3>
+      <p>クリア画面のリプレイ／ステージ選択ボタンを使います。右上の一時停止ボタン（II）からもステージ選択とタイトルに戻れ、丸い矢印のボタンでそのステージをやり直せます。</p>
+
+      <h3>サウンドをオフにするには？</h3>
+      <p>右上のスピーカーアイコンをタップします。すべての音のオン／オフが切り替わり、設定は記憶されます。</p>
+
+      <h3>進行状況が消えた</h3>
+      <p>進行状況はお使いの端末にのみ保存されます。アプリを削除すると、解放したステージとベストタイムも削除されます。</p>
+    </div>
+
+    <div data-lang="zh">
+      <h2>支持</h2>
+      <p>使用 Comic Book Boy 时需要帮助、发现了问题或有建议？请给我们发邮件，我们会尽快回复。</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">请附上你的设备型号和 iOS / iPadOS 版本。</p>
+
+      <h3>怎么玩？</h3>
+      <p>用左下角的 ◀ ▶ 按钮奔跑，用 ▲ 跳跃（按住可以跳得更高）。收集漫画书，避开小偷。捡到漫画书就会变身超级英雄，✦ 按钮可使用英雄的力量。</p>
+
+      <h3>英雄们有什么能力？</h3>
+      <p><em>Amazing Man</em> 会飞行（按住 ▲ 上升，▼ 俯冲），✦ 发射热视线击败小偷。<em>Blizzard Boy</em> 像 Boy 一样跳跃，✦ 发射冰冻射线冻住小偷；再次击中被冻住的小偷会将其击碎。<em>Kid Lightning</em> 跑得飞快，✦ 可冲刺穿过敌人。</p>
+
+      <h3>被打到会怎样？</h3>
+      <p>作为英雄被打到会变回 Boy，并短暂受到保护。如果是 Boy 本人被打到，关卡会重新开始。</p>
+
+      <h3>怎样通关？</h3>
+      <p>击败所有小偷，以英雄身份触碰门破除护盾，然后站在打开的门前点击 ▼。在三个首领关卡（12、24、36）中，则需要击败首领。</p>
+
+      <h3>星星怎么获得？</h3>
+      <p>通关就一定能获得 1 颗星，没有时间限制。在第二个目标时间内通关得 2 颗星，在最快的目标时间内通关得 3 颗星，两个时间限制都会显示在通关画面。每关的最佳用时会被保存，关卡地图会显示你获得的星星。</p>
+
+      <h3>怎样重玩关卡或选择其他关卡？</h3>
+      <p>在通关画面使用重玩或选择关卡按钮。右上角的暂停按钮（II）也可以选择关卡或返回主菜单，圆形箭头按钮可重新开始当前关卡。</p>
+
+      <h3>怎样关闭声音？</h3>
+      <p>点击右上角的喇叭图标，可开关所有声音，选择会被记住。</p>
+
+      <h3>我的进度不见了</h3>
+      <p>进度只保存在你的设备上。删除应用也会删除已解锁的关卡和最佳用时。</p>
+    </div>
+
+    <div data-lang="ko">
+      <h2>지원</h2>
+      <p>Comic Book Boy에 대한 도움, 버그 신고, 제안이 있으면 이메일로 알려 주세요. 최대한 빨리 답변드릴게요.</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">기기 모델명과 iOS / iPadOS 버전을 함께 적어 주세요.</p>
+
+      <h3>어떻게 플레이하나요?</h3>
+      <p>왼쪽 아래의 ◀ ▶ 버튼으로 달리고 ▲로 점프하세요(길게 누르면 더 높이 뜁니다). 만화책을 모으고 도둑을 피하세요. 만화책을 주우면 슈퍼히어로로 변신하고, ✦ 버튼으로 히어로의 힘을 쓸 수 있어요.</p>
+
+      <h3>히어로는 무엇을 할 수 있나요?</h3>
+      <p><em>Amazing Man</em>은 하늘을 날 수 있고(▲로 상승, ▼로 급강하) ✦로 히트 비전을 쏴 도둑을 쓰러뜨려요. <em>Blizzard Boy</em>는 Boy처럼 점프하고 ✦로 얼음 광선을 쏴 도둑을 얼려요. 언 도둑을 한 번 더 맞히면 부서져요. <em>Kid Lightning</em>은 빠르게 달리고 ✦로 적을 뚫고 돌진해요.</p>
+
+      <h3>공격을 받으면 어떻게 되나요?</h3>
+      <p>히어로 상태에서는 Boy로 돌아오고 잠시 보호받아요. Boy 자신이 공격받으면 스테이지가 다시 시작돼요.</p>
+
+      <h3>스테이지는 어떻게 클리어하나요?</h3>
+      <p>도둑을 모두 물리치고, 히어로 상태로 문에 닿아 보호막을 부순 뒤 열린 문 앞에서 ▼를 누르세요. 보스 스테이지(12, 24, 36)에서는 보스를 쓰러뜨리면 돼요.</p>
+
+      <h3>별은 어떻게 얻나요?</h3>
+      <p>스테이지를 클리어하면 시간 제한 없이 항상 별 1개를 얻어요. 두 번째 목표 기록 안에 클리어하면 별 2개, 가장 빠른 목표 기록 안에 클리어하면 별 3개예요. 두 기준은 클리어 화면에 표시돼요. 스테이지별 최고 기록은 저장되고, 스테이지 지도에 얻은 별이 표시돼요.</p>
+
+      <h3>스테이지를 다시 하거나 다른 스테이지를 고르려면?</h3>
+      <p>클리어 화면의 다시 하기 / 스테이지 선택 버튼을 사용하세요. 오른쪽 위 일시정지 버튼(II)에서도 스테이지 선택과 타이틀로 갈 수 있고, 둥근 화살표 버튼은 현재 스테이지를 다시 시작해요.</p>
+
+      <h3>소리를 끄려면?</h3>
+      <p>오른쪽 위 스피커 아이콘을 누르세요. 모든 소리가 켜지거나 꺼지고, 선택은 기억돼요.</p>
+
+      <h3>진행 상황이 사라졌어요</h3>
+      <p>진행 상황은 기기에만 저장돼요. 앱을 삭제하면 열린 스테이지와 최고 기록도 함께 삭제돼요.</p>
+    </div>
+
+    <div data-lang="es">
+      <h2>Soporte</h2>
+      <p>¿Necesitas ayuda con Comic Book Boy, has encontrado un error o tienes una sugerencia? Envíanos un correo y te responderemos lo antes posible.</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">Indica el modelo de tu dispositivo y la versión de iOS / iPadOS.</p>
+
+      <h3>¿Cómo se juega?</h3>
+      <p>Usa los botones ◀ ▶ de abajo a la izquierda para correr y ▲ para saltar (mantenlo pulsado para saltar más alto). Recoge los cómics y evita a los ladrones. Al recoger un cómic te conviertes en superhéroe; el botón ✦ usa el poder del héroe.</p>
+
+      <h3>¿Qué hacen los héroes?</h3>
+      <p><em>Amazing Man</em> vuela (mantén ▲ para subir, ▼ para bajar en picado) y con ✦ dispara visión de calor, que derrota a un ladrón. <em>Blizzard Boy</em> salta como Boy y con ✦ lanza un rayo de hielo que congela a un ladrón; golpea de nuevo a un ladrón congelado para romperlo. <em>Kid Lightning</em> corre muy rápido y con ✦ se lanza a través de los enemigos.</p>
+
+      <h3>¿Qué pasa si me golpean?</h3>
+      <p>Como héroe vuelves a ser Boy y quedas protegido un momento. Si golpean al propio Boy, el nivel se reinicia.</p>
+
+      <h3>¿Cómo termino un nivel?</h3>
+      <p>Derrota a todos los ladrones, toca la puerta como héroe para romper su campo de fuerza y pulsa ▼ de pie ante la puerta abierta. En los tres niveles de jefe (12, 24 y 36) debes derrotar al jefe.</p>
+
+      <h3>¿Cómo funcionan las estrellas?</h3>
+      <p>Terminar un nivel siempre da 1 estrella, sin límite de tiempo. Termina dentro del segundo tiempo objetivo para 2 estrellas y dentro del más rápido para 3; ambos límites se muestran en la pantalla final. Se guarda tu mejor tiempo de cada nivel y el mapa muestra las estrellas conseguidas.</p>
+
+      <h3>¿Cómo repito un nivel o elijo otro?</h3>
+      <p>En la pantalla final usa los botones de repetir o de elegir nivel. El botón de pausa (II) de arriba a la derecha también ofrece elegir nivel e ir al inicio, y el botón de flecha circular reinicia el nivel.</p>
+
+      <h3>¿Cómo apago el sonido?</h3>
+      <p>Toca el icono del altavoz arriba a la derecha. Activa o desactiva todo el sonido y la elección se recuerda.</p>
+
+      <h3>He perdido mi progreso</h3>
+      <p>El progreso se guarda solo en tu dispositivo. Al borrar la app también se borran los niveles desbloqueados y tus mejores tiempos.</p>
+    </div>
+
+    <div data-lang="ru">
+      <h2>Поддержка</h2>
+      <p>Нужна помощь с Comic Book Boy, нашли ошибку или есть предложение? Напишите нам, и мы ответим как можно скорее.</p>
+      <a class="contact" href="mailto:vudinhhuyit@gmail.com?subject=Comic%20Book%20Boy%20Support">vudinhhuyit@gmail.com</a>
+      <p class="muted">Укажите модель устройства и версию iOS / iPadOS.</p>
+
+      <h3>Как играть?</h3>
+      <p>Кнопками ◀ ▶ слева внизу бегите, ▲ — прыжок (удерживайте, чтобы прыгнуть выше). Собирайте комиксы и избегайте воров. Подобрав комикс, вы становитесь супергероем; кнопка ✦ включает силу героя.</p>
+
+      <h3>Что умеют герои?</h3>
+      <p><em>Amazing Man</em> летает (удерживайте ▲, чтобы подняться, ▼ — пикировать), а ✦ стреляет тепловым зрением, которое побеждает вора. <em>Blizzard Boy</em> прыгает как Boy, а ✦ выпускает ледяной луч, замораживающий вора; попадите ещё раз по замороженному, чтобы разбить его. <em>Kid Lightning</em> быстро бегает, а ✦ даёт рывок сквозь врагов.</p>
+
+      <h3>Что будет, если меня ударят?</h3>
+      <p>Герой снова превращается в Boy и ненадолго получает защиту. Если ударят самого Boy, уровень начнётся заново.</p>
+
+      <h3>Как пройти уровень?</h3>
+      <p>Победите всех воров, коснитесь двери героем, чтобы разрушить щит, и нажмите ▼ у открытой двери. На трёх уровнях с боссами (12, 24 и 36) нужно победить босса.</p>
+
+      <h3>Как работают звёзды?</h3>
+      <p>За прохождение уровня всегда дают 1 звезду, без ограничения по времени. Уложитесь во второе целевое время — получите 2 звезды, в самое быстрое — 3 звезды; оба лимита показаны на финальном экране. Лучшее время каждого уровня сохраняется, а карта уровней показывает полученные звёзды.</p>
+
+      <h3>Как переиграть уровень или выбрать другой?</h3>
+      <p>На финальном экране используйте кнопки повтора и выбора уровня. Кнопка паузы (II) справа вверху тоже позволяет выбрать уровень или вернуться в меню, а кнопка с круговой стрелкой перезапускает уровень.</p>
+
+      <h3>Как выключить звук?</h3>
+      <p>Нажмите значок динамика справа вверху. Он включает и выключает весь звук, выбор запоминается.</p>
+
+      <h3>Мой прогресс пропал</h3>
+      <p>Прогресс хранится только на вашем устройстве. При удалении приложения открытые уровни и лучшие времена тоже удаляются.</p>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div data-lang="en">
+      <h2>Privacy Policy</h2>
+      <p class="muted">Last updated: November 4, 2026</p>
+      <p>This policy explains how the Comic Book Boy app (“the app”) handles your information.</p>
+
+      <h3>Data we collect</h3>
+      <p>The app has no accounts and does not ask for your name, email or other personal details. To run the game, its ads and its purchases the app uses these services: <strong>Google AdMob</strong> (shows ads; if you allow tracking it can use your device advertising identifier, and it receives ad-interaction and basic device data), <strong>Firebase Analytics</strong> (anonymous events such as which level was started or finished, the language, device model, iOS version and an app-instance identifier), <strong>Firebase Crashlytics</strong> (crash reports with device and app state) and <strong>Firebase Remote Config</strong> (downloads game settings). Ads are personalized only if you allow tracking and, where required, give consent; otherwise they are not personalized. Purchases are handled by Apple: we never see your payment details.</p>
+
+      <h3>Data stored on your device</h3>
+      <p>The app saves your best times, unlocked levels, replays, purchases and sound setting locally on your device. This data stays on your device and is removed when you delete the app.</p>
+
+      <h3>Internet</h3>
+      <p>The game can be played offline. An internet connection is needed to show ads, download settings and make or restore purchases.</p>
+
+      <h3>Children’s privacy</h3>
+      <p>The app is a general-audience game and is not directed to children under 13. We do not knowingly collect personal information from children. Ads are personalized only with your permission, and parents can remove all ads with the Premium upgrade.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes, we will update this page and the date above.</p>
+
+      <h3>Contact</h3>
+      <p>Questions about this policy? Email <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>.</p>
+    </div>
+
+    <div data-lang="vi">
+      <h2>Chính sách quyền riêng tư</h2>
+      <p class="muted">Cập nhật lần cuối: 04/11/2026</p>
+      <p>Chính sách này giải thích cách ứng dụng Comic Book Boy (“ứng dụng”) xử lý thông tin của bạn.</p>
+
+      <h3>Dữ liệu chúng tôi thu thập</h3>
+      <p>Ứng dụng không có tài khoản và không yêu cầu tên, email hay thông tin cá nhân nào. Để chạy trò chơi, quảng cáo và giao dịch mua, ứng dụng dùng các dịch vụ sau: <strong>Google AdMob</strong> (hiển thị quảng cáo; nếu bạn cho phép theo dõi, có thể dùng mã định danh quảng cáo của thiết bị, và nhận dữ liệu tương tác với quảng cáo và dữ liệu thiết bị cơ bản), <strong>Firebase Analytics</strong> (sự kiện ẩn danh như màn nào được bắt đầu hoặc hoàn thành, ngôn ngữ, mẫu thiết bị, phiên bản iOS và mã định danh phiên bản ứng dụng), <strong>Firebase Crashlytics</strong> (báo cáo sự cố kèm trạng thái thiết bị và ứng dụng) và <strong>Firebase Remote Config</strong> (tải các thiết lập của trò chơi). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép theo dõi và, nếu cần, đồng ý; nếu không thì quảng cáo không được cá nhân hoá. Giao dịch mua do Apple xử lý: chúng tôi không bao giờ thấy thông tin thanh toán của bạn.</p>
+
+      <h3>Dữ liệu lưu trên thiết bị</h3>
+      <p>Ứng dụng lưu thời gian tốt nhất, các màn đã mở khoá, lượt chơi lại, giao dịch mua và cài đặt âm thanh ngay trên thiết bị của bạn. Dữ liệu này ở lại trên thiết bị và bị xoá khi bạn xoá ứng dụng.</p>
+
+      <h3>Internet</h3>
+      <p>Bạn có thể chơi offline. Cần kết nối internet để hiển thị quảng cáo, tải thiết lập và mua hoặc khôi phục giao dịch.</p>
+
+      <h3>Quyền riêng tư của trẻ em</h3>
+      <p>Ứng dụng là trò chơi dành cho mọi đối tượng, không nhắm tới trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em. Quảng cáo chỉ được cá nhân hoá khi có sự cho phép của bạn, và phụ huynh có thể bỏ mọi quảng cáo bằng gói Premium.</p>
+
+      <h3>Thay đổi chính sách</h3>
+      <p>Nếu chính sách thay đổi, chúng tôi sẽ cập nhật trang này và ngày ở trên.</p>
+
+      <h3>Liên hệ</h3>
+      <p>Có câu hỏi về chính sách này? Hãy gửi email tới <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>.</p>
+    </div>
+
+    <div data-lang="ja">
+      <h2>プライバシーポリシー</h2>
+      <p class="muted">2026年11月4日</p>
+      <p>このポリシーは、Comic Book Boyアプリ（「本アプリ」）がお客様の情報をどのように扱うかを説明します。</p>
+
+      <h3>収集するデータ</h3>
+      <p>本アプリにはアカウントがなく、お名前やメールアドレスなどの個人情報もお尋ねしません。ゲーム、広告、購入を提供するため、次のサービスを利用します。<strong>Google AdMob</strong>（広告を表示。トラッキングを許可した場合は端末の広告識別子を使用することがあり、広告の操作情報と基本的な端末情報を受け取ります）、<strong>Firebase Analytics</strong>（開始・クリアしたステージ、言語、端末モデル、iOSバージョン、アプリインスタンスIDなどの匿名イベント）、<strong>Firebase Crashlytics</strong>（端末とアプリの状態を含むクラッシュレポート）、<strong>Firebase Remote Config</strong>（ゲーム設定のダウンロード）。広告はトラッキングを許可し、必要な場合は同意した場合にのみパーソナライズされ、それ以外はパーソナライズされません。購入はAppleが処理し、お支払い情報を当方が見ることはありません。</p>
+
+      <h3>端末に保存されるデータ</h3>
+      <p>ベストタイム、解放したステージ、リプレイ回数、購入情報、サウンド設定は端末内に保存されます。このデータは端末の外に出ず、アプリを削除すると消去されます。</p>
+
+      <h3>インターネット</h3>
+      <p>ゲームはオフラインで遊べます。広告の表示、設定のダウンロード、購入・復元にはインターネット接続が必要です。</p>
+
+      <h3>お子様のプライバシー</h3>
+      <p>本アプリは全年齢向けで、13歳未満のお子様を対象としていません。お子様の個人情報を意図的に収集することはありません。広告はお客様の許可がある場合にのみパーソナライズされ、保護者の方はPremiumですべての広告を削除できます。</p>
+
+      <h3>ポリシーの変更</h3>
+      <p>ポリシーを変更した場合は、このページと上記の日付を更新します。</p>
+
+      <h3>お問い合わせ</h3>
+      <p>このポリシーについてのご質問は <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a> までメールでお寄せください。</p>
+    </div>
+
+    <div data-lang="zh">
+      <h2>隐私政策</h2>
+      <p class="muted">2026年11月4日</p>
+      <p>本政策说明 Comic Book Boy 应用（“本应用”）如何处理你的信息。</p>
+
+      <h3>我们收集的数据</h3>
+      <p>本应用没有账号，也不会询问你的姓名、邮箱或其他个人信息。为提供游戏、广告和购买功能，本应用使用以下服务：<strong>Google AdMob</strong>（展示广告；如果你允许追踪，可能使用设备广告标识符，并接收广告互动和基本设备数据）、<strong>Firebase Analytics</strong>（匿名事件，如开始或完成了哪一关、语言、设备型号、iOS 版本和应用实例标识符）、<strong>Firebase Crashlytics</strong>（含设备和应用状态的崩溃报告）以及 <strong>Firebase Remote Config</strong>（下载游戏设置）。只有在你允许追踪并（如需要）同意后，广告才会个性化；否则不会个性化。购买由 Apple 处理，我们不会看到你的支付信息。</p>
+
+      <h3>存储在你设备上的数据</h3>
+      <p>本应用会把最佳用时、已解锁的关卡、重玩次数、购买记录和声音设置保存在你的设备本地。这些数据不会离开你的设备，删除应用时会一并删除。</p>
+
+      <h3>互联网</h3>
+      <p>游戏可以离线游玩。展示广告、下载设置以及购买或恢复购买需要联网。</p>
+
+      <h3>儿童隐私</h3>
+      <p>本应用面向所有年龄段，并非针对 13 岁以下儿童。我们不会有意收集儿童的个人信息。只有在你许可时广告才会个性化，家长可通过 Premium 去除所有广告。</p>
+
+      <h3>政策变更</h3>
+      <p>如果本政策有变更，我们会更新本页面和上方的日期。</p>
+
+      <h3>联系我们</h3>
+      <p>对本政策有疑问？请发送邮件至 <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>。</p>
+    </div>
+
+    <div data-lang="ko">
+      <h2>개인정보 처리방침</h2>
+      <p class="muted">2026년 11월 4일</p>
+      <p>이 방침은 Comic Book Boy 앱(이하 "앱")이 여러분의 정보를 어떻게 다루는지 설명합니다.</p>
+
+      <h3>수집하는 데이터</h3>
+      <p>앱에는 계정이 없으며 이름, 이메일 등 어떤 개인정보도 요청하지 않습니다. 게임, 광고, 구매 기능을 제공하기 위해 다음 서비스를 사용합니다. <strong>Google AdMob</strong>(광고 표시. 추적을 허용하면 기기 광고 식별자를 사용할 수 있으며 광고 상호작용 및 기본 기기 데이터를 받습니다), <strong>Firebase Analytics</strong>(시작하거나 클리어한 스테이지, 언어, 기기 모델, iOS 버전, 앱 인스턴스 식별자 같은 익명 이벤트), <strong>Firebase Crashlytics</strong>(기기 및 앱 상태가 포함된 충돌 보고서), <strong>Firebase Remote Config</strong>(게임 설정 다운로드). 광고는 추적을 허용하고 필요한 경우 동의한 때에만 맞춤 설정되며, 그렇지 않으면 맞춤 설정되지 않습니다. 구매는 Apple이 처리하며 결제 정보는 저희가 볼 수 없습니다.</p>
+
+      <h3>기기에 저장되는 데이터</h3>
+      <p>최고 기록, 열린 스테이지, 다시 하기 횟수, 구매 내역, 사운드 설정은 기기에만 저장됩니다. 이 데이터는 기기 밖으로 나가지 않으며 앱을 삭제하면 지워집니다.</p>
+
+      <h3>인터넷</h3>
+      <p>게임은 오프라인으로 플레이할 수 있습니다. 광고 표시, 설정 다운로드, 구매 및 복원에는 인터넷 연결이 필요합니다.</p>
+
+      <h3>어린이 개인정보 보호</h3>
+      <p>앱은 전 연령대를 위한 게임이며 13세 미만 어린이를 대상으로 하지 않습니다. 어린이의 개인정보를 고의로 수집하지 않습니다. 광고는 허용한 경우에만 맞춤 설정되며, 보호자는 Premium으로 모든 광고를 없앨 수 있습니다.</p>
+
+      <h3>방침 변경</h3>
+      <p>방침이 바뀌면 이 페이지와 위의 날짜를 업데이트합니다.</p>
+
+      <h3>문의</h3>
+      <p>이 방침에 대한 질문은 <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>로 보내 주세요.</p>
+    </div>
+
+    <div data-lang="es">
+      <h2>Política de privacidad</h2>
+      <p class="muted">4 de noviembre de 2026</p>
+      <p>Esta política explica cómo la app Comic Book Boy («la app») trata tu información.</p>
+
+      <h3>Datos que recopilamos</h3>
+      <p>La app no tiene cuentas y no te pide tu nombre, correo ni otros datos personales. Para ofrecer el juego, los anuncios y las compras, la app usa estos servicios: <strong>Google AdMob</strong> (muestra anuncios; si permites el seguimiento puede usar el identificador de publicidad del dispositivo, y recibe datos de interacción con los anuncios y datos básicos del dispositivo), <strong>Firebase Analytics</strong> (eventos anónimos como qué nivel se empezó o terminó, el idioma, el modelo del dispositivo, la versión de iOS y un identificador de instancia de la app), <strong>Firebase Crashlytics</strong> (informes de fallos con el estado del dispositivo y de la app) y <strong>Firebase Remote Config</strong> (descarga ajustes del juego). Los anuncios solo se personalizan si permites el seguimiento y, cuando se exige, das tu consentimiento; si no, no se personalizan. Las compras las gestiona Apple: nunca vemos tus datos de pago.</p>
+
+      <h3>Datos guardados en tu dispositivo</h3>
+      <p>La app guarda en tu dispositivo tus mejores tiempos, los niveles desbloqueados, las repeticiones, las compras y el ajuste de sonido. Estos datos permanecen en tu dispositivo y se eliminan al borrar la app.</p>
+
+      <h3>Internet</h3>
+      <p>El juego se puede jugar sin conexión. Hace falta internet para mostrar anuncios, descargar ajustes y hacer o restaurar compras.</p>
+
+      <h3>Privacidad de los niños</h3>
+      <p>La app es un juego para todos los públicos y no está dirigida a menores de 13 años. No recopilamos a sabiendas datos personales de niños. Los anuncios solo se personalizan con tu permiso, y los padres pueden quitar todos los anuncios con Premium.</p>
+
+      <h3>Cambios en esta política</h3>
+      <p>Si esta política cambia, actualizaremos esta página y la fecha de arriba.</p>
+
+      <h3>Contacto</h3>
+      <p>¿Preguntas sobre esta política? Escribe a <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>.</p>
+    </div>
+
+    <div data-lang="ru">
+      <h2>Политика конфиденциальности</h2>
+      <p class="muted">4 ноября 2026 г.</p>
+      <p>Эта политика объясняет, как приложение Comic Book Boy («приложение») обращается с вашей информацией.</p>
+
+      <h3>Какие данные мы собираем</h3>
+      <p>В приложении нет учётных записей, и оно не запрашивает ваше имя, адрес почты или другие личные данные. Для работы игры, рекламы и покупок приложение использует сервисы: <strong>Google AdMob</strong> (показывает рекламу; если вы разрешите отслеживание, может использовать рекламный идентификатор устройства, а также получает данные о взаимодействии с рекламой и базовые данные устройства), <strong>Firebase Analytics</strong> (анонимные события: какой уровень начат или пройден, язык, модель устройства, версия iOS и идентификатор экземпляра приложения), <strong>Firebase Crashlytics</strong> (отчёты о сбоях с состоянием устройства и приложения) и <strong>Firebase Remote Config</strong> (загрузка настроек игры). Реклама персонализируется, только если вы разрешили отслеживание и, где это требуется, дали согласие; иначе она не персонализируется. Покупки обрабатывает Apple: мы не видим ваши платёжные данные.</p>
+
+      <h3>Данные на вашем устройстве</h3>
+      <p>Приложение сохраняет лучшие времена, открытые уровни, число попыток, покупки и настройку звука на вашем устройстве. Эти данные остаются на устройстве и удаляются вместе с приложением.</p>
+
+      <h3>Интернет</h3>
+      <p>В игру можно играть офлайн. Интернет нужен для показа рекламы, загрузки настроек, а также для покупок и их восстановления.</p>
+
+      <h3>Конфиденциальность детей</h3>
+      <p>Приложение рассчитано на всех и не предназначено для детей младше 13 лет. Мы сознательно не собираем личные данные детей. Реклама персонализируется только с вашего разрешения, а родители могут убрать всю рекламу с помощью Premium.</p>
+
+      <h3>Изменения политики</h3>
+      <p>Если политика изменится, мы обновим эту страницу и дату выше.</p>
+
+      <h3>Контакты</h3>
+      <p>Вопросы по этой политике? Пишите на <a href="mailto:vudinhhuyit@gmail.com">vudinhhuyit@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section id="download" class="download">
+    <div data-lang="en">
+      <h2>Get Comic Book Boy</h2>
+      <p>Available on the App Store for iPhone and iPad.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>Download on the</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="QR code to download Comic Book Boy on the App Store" width="168" height="168">
+      <p class="muted">Or scan this QR code with your camera.</p>
+    </div>
+    <div data-lang="vi">
+      <h2>Tải Comic Book Boy</h2>
+      <p>Có trên App Store cho iPhone và iPad.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>Tải xuống trên</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="Mã QR tải Comic Book Boy trên App Store" width="168" height="168">
+      <p class="muted">Hoặc quét mã QR này bằng camera.</p>
+    </div>
+    <div data-lang="ja">
+      <h2>Comic Book Boyを入手</h2>
+      <p>iPhoneとiPad向けにApp Storeで配信中。</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>ダウンロードはこちら</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="App StoreでComic Book BoyをダウンロードするためのQRコード" width="168" height="168">
+      <p class="muted">またはカメラでこのQRコードを読み取ってください。</p>
+    </div>
+    <div data-lang="zh">
+      <h2>获取 Comic Book Boy</h2>
+      <p>已在 App Store 上架，支持 iPhone 和 iPad。</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>下载自</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="在 App Store 下载 Comic Book Boy 的二维码" width="168" height="168">
+      <p class="muted">或用相机扫描此二维码。</p>
+    </div>
+    <div data-lang="ko">
+      <h2>Comic Book Boy 받기</h2>
+      <p>iPhone과 iPad용으로 App Store에서 만나 보세요.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>다운로드</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="App Store에서 Comic Book Boy를 받는 QR 코드" width="168" height="168">
+      <p class="muted">또는 카메라로 이 QR 코드를 스캔하세요.</p>
+    </div>
+    <div data-lang="es">
+      <h2>Consigue Comic Book Boy</h2>
+      <p>Disponible en la App Store para iPhone y iPad.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>Descárgalo en la</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="Código QR para descargar Comic Book Boy en la App Store" width="168" height="168">
+      <p class="muted">O escanea este código QR con tu cámara.</p>
+    </div>
+    <div data-lang="ru">
+      <h2>Скачайте Comic Book Boy</h2>
+      <p>Доступно в App Store для iPhone и iPad.</p>
+      <a class="store-btn" href="https://apps.apple.com/app/id6830351614"><span class="label"><small>Загрузите в</small>App Store</span></a>
+      <img class="qr" src="qr-appstore.png" alt="QR-код для загрузки Comic Book Boy из App Store" width="168" height="168">
+      <p class="muted">Или отсканируйте этот QR-код камерой.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Comic Book Boy · Version 1.0.0 (4)</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var select = document.getElementById("lang-select");
+    var titles = { en: "Comic Book Boy – Support & Privacy", vi: "Comic Book Boy – Hỗ trợ & Quyền riêng tư", ja: "Comic Book Boy – サポートとプライバシー", zh: "Comic Book Boy – 支持与隐私", ko: "Comic Book Boy – 지원 및 개인정보", es: "Comic Book Boy – Soporte y privacidad", ru: "Comic Book Boy – Поддержка и конфиденциальность" };
+    function apply(lang) {
+      root.lang = lang;
+      document.title = titles[lang];
+      select.value = lang;
+    }
+    select.addEventListener("change", function () {
+      apply(select.value);
+      try { localStorage.setItem("lang", select.value); } catch (e) {}
+    });
+    apply(root.lang);
+  })();
+</script>
+</body>
+</html>

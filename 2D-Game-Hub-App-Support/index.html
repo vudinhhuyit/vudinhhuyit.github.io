@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Hub: More Games-One Place</title>
+<meta name="description" content="2D Game Hub brings classic 2D games together in one app. Pick a game, tap Play and jump straight in. Every game is made for iPhone, iPad and Android and plays offline.">
+<meta property="og:title" content="Game Hub: More Games-One Place">
+<meta property="og:description" content="Classic 2D games in one app. Pick a game and play offline on iPhone, iPad and Android.">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6831881081">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  [hidden] { display: none !important; }
+  :root {
+    color-scheme: dark;
+    --bg: #141117;
+    --bg-soft: #1d1922;
+    --card: #221d27;
+    --ink: #f3eef6;
+    --muted: #a59cad;
+    --line: #332c3a;
+    --accent: #fcf1ff;
+    --accent-2: #f6eeff;
+    --accent-strong: #fcf1ff;
+    --accent-ink: #2b1236;
+    --accent-soft: #33243b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-strong); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; font-size: 15px; font-weight: 500; color: var(--muted);
+    padding: 8px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--ink); background: var(--bg-soft); }
+  .lang-switch { margin-left: 6px; }
+  .lang-switch select {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; background-color: var(--card); color: var(--ink);
+    font: 600 13px/1 inherit; font-family: inherit; padding: 8px 30px 8px 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a59cad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  .lang-switch select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .hello {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); color: var(--accent-strong);
+    font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 58px); line-height: 1.1; letter-spacing: -0.02em;
+    margin: 18px 0 16px; font-weight: 800;
+  }
+  .lead { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .hero-qr {
+    display: inline-flex; align-items: center; gap: 14px; margin-top: 24px;
+    text-decoration: none; color: var(--muted); font-size: 14px; line-height: 1.4;
+  }
+  .hero-qr img { width: 88px; height: 88px; border-radius: 10px; background: #fff; image-rendering: pixelated; flex: none; }
+  .hero-qr span { max-width: 14em; }
+  .hero-qr:hover { color: var(--ink); }
+
+  .portrait { position: relative; justify-self: center; width: min(340px, 80vw); aspect-ratio: 1; }
+  .portrait .blob {
+    position: absolute; inset: 6%;
+    background: linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 100%);
+    border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+    animation: morph 12s ease-in-out infinite;
+  }
+  @keyframes morph {
+    0%, 100% { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; }
+    50% { border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%; }
+  }
+  .portrait .avatar {
+    position: absolute; inset: 15%; border-radius: 28%; overflow: hidden;
+    border: 6px solid var(--card); box-shadow: var(--shadow); background: var(--card);
+  }
+  .portrait .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Sections */
+  section { padding: 40px 0; scroll-margin-top: 64px; }
+  h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 800; }
+  h3 { margin: 24px 0 4px; font-size: 18px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+  }
+  .panel > h2 + p, .panel > h2 + .muted { margin-top: -4px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .panel p, .panel li { color: color-mix(in srgb, var(--ink) 88%, var(--muted)); }
+  .panel .muted { color: var(--muted); }
+
+  /* Games */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .game {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 14px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .game:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent-strong) 35%, var(--line)); }
+  .g-head { display: flex; gap: 16px; align-items: center; }
+  .g-head img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); object-fit: cover; background: var(--bg-soft); }
+  .g-head h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .game p { margin: 0; color: var(--muted); font-size: 15px; }
+  .game-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+  .go {
+    font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); border: 1px solid var(--ink); transition: background .15s, color .15s;
+  }
+  .go:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .qr { flex: none; line-height: 0; }
+  .qr img { width: 76px; height: 76px; border-radius: 8px; background: #fff; image-rendering: pixelated; display: block; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0 24px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .portrait { order: -1; width: min(260px, 70vw); }
+    .grid { grid-template-columns: 1fr; }
+    .hero-qr { display: none; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .brand span { display: none; }
+    .nav-links a { padding: 8px 8px; font-size: 14px; }
+    .panel { padding: 22px 18px; }
+    section { padding: 28px 0; }
+  }
+</style>
+<script>
+  // Pick the language before first paint: ?lang= > saved choice > browser language.
+  (function () {
+    var supported = ["en", "vi", "zh", "ja", "ko", "es", "pt", "ru"];
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (supported.indexOf(lang) < 0) { try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; } }
+    if (supported.indexOf(lang) < 0) {
+      var n = (navigator.language || "en").toLowerCase().slice(0, 2);
+      lang = supported.indexOf(n) >= 0 ? n : "en";
+    }
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="icon.png" alt="">
+      <span>Game Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="#games" hidden data-i18n="nav_games">Games</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
+      <a href="#privacy" data-i18n="nav_privacy">Privacy Policy</a>
+      <div class="lang-switch">
+        <select id="lang-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="zh">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 data-i18n="brand_name">Game Hub: More Games-One Place</h1>
+      <p class="lead" data-i18n="tagline">Classic 2D games, play offline</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://apps.apple.com/app/id6831881081">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          <span data-i18n="get_app">Download on the App Store</span>
+        </a>
+        <a class="btn" href="#games" hidden data-i18n="nav_games">Games</a>
+        <a class="btn" href="#support" data-i18n="nav_support">Support</a>
+      </div>
+      <a class="hero-qr" href="https://apps.apple.com/app/id6831881081" aria-label="App Store: 2D Game Hub">
+        <img src="qr/2d-game-hub.png" alt="QR code – 2D Game Hub on the App Store">
+        <span data-i18n="scan_qr">Scan with your iPhone camera to download</span>
+      </a>
+    </div>
+
+    <div class="portrait" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="avatar"><img src="icon.png" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="games" hidden>
+    <div class="wrap">
+      <h2 data-i18n="games_h">Our Games</h2>
+      <div class="grid">
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/comic-book-boy.png" alt="Comic Book Boy">
+            <h3>Comic Book Boy</h3>
+          </div>
+          <p data-i18n="g_comic">Collect comics, become a hero</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6830351614">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6830351614" aria-label="App Store: Comic Book Boy"><img src="qr/comic-book-boy.png" alt="QR code – Comic Book Boy on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/capy.png" alt="Capybara Around the World">
+            <h3>Capybara Around the World</h3>
+          </div>
+          <p data-i18n="g_capy">Feed the capybara, pop the ice</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6829455439">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6829455439" aria-label="App Store: Capybara Around the World"><img src="qr/capy.png" alt="QR code – Capybara Around the World on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/red-ball.png" alt="Red Ball">
+            <h3>Red Ball</h3>
+          </div>
+          <p data-i18n="g_red">Roll, jump and dodge the spikes</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/vn/app/redball-2d/id6822674819">App Store</a>
+            <a class="qr" href="https://apps.apple.com/vn/app/redball-2d/id6822674819" aria-label="App Store: Red Ball"><img src="qr/red-ball.png" alt="QR code – Red Ball on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/rollventure-2.png" alt="Rollventure 2">
+            <h3>Rollventure 2</h3>
+          </div>
+          <p data-i18n="g_rv2">The red ball is back: 25 physics puzzles</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6835279388">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6835279388" aria-label="App Store: Rollventure 2"><img src="qr/rollventure-2.png" alt="QR code – Rollventure 2 on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/sugar-draw.png" alt="Sugar Draw">
+            <h3>Sugar Draw</h3>
+          </div>
+          <p data-i18n="g_sugar">Draw lines to pour sugar into the cups</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6834115148">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6834115148" aria-label="App Store: Sugar Draw"><img src="qr/sugar-draw.png" alt="QR code – Sugar Draw on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/sugar-draw-2.png" alt="Sugar Draw 2">
+            <h3>Sugar Draw 2</h3>
+          </div>
+          <p data-i18n="g_sugar">Draw lines to pour sugar into the cups</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6837765506">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6837765506" aria-label="App Store: Sugar Draw 2"><img src="qr/sugar-draw-2.png" alt="QR code – Sugar Draw 2 on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/sugar-draw-3.png" alt="Sugar Draw 3">
+            <h3>Sugar Draw 3</h3>
+          </div>
+          <p data-i18n="g_sugar">Draw lines to pour sugar into the cups</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6837799512">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6837799512" aria-label="App Store: Sugar Draw 3"><img src="qr/sugar-draw-3.png" alt="QR code – Sugar Draw 3 on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/sugar-draw-christmas.png" alt="Sugar Draw Christmas">
+            <h3>Sugar Draw Christmas</h3>
+          </div>
+          <p data-i18n="g_sugar">Draw lines to pour sugar into the cups</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6837811720">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6837811720" aria-label="App Store: Sugar Draw Christmas"><img src="qr/sugar-draw-christmas.png" alt="QR code – Sugar Draw Christmas on the App Store"></a>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="g-head">
+            <img src="games/sheep-home.png" alt="The Sheep’s Journey Home">
+            <h3>The Sheep’s Journey Home</h3>
+          </div>
+          <p data-i18n="g_sheep">Guide three sheep back home</p>
+          <div class="game-foot">
+            <a class="go" href="https://apps.apple.com/app/id6833267348">App Store</a>
+            <a class="qr" href="https://apps.apple.com/app/id6833267348" aria-label="App Store: The Sheep’s Journey Home"><img src="qr/sheep-home.png" alt="QR code – The Sheep’s Journey Home on the App Store"></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 data-i18n="about_h">About</h2>
+        <p data-i18n-html="about_p1"><strong>{brand}</strong> brings classic 2D games together for iPhone, iPad and Android. Pick a game and enjoy playing, even offline.</p>
+        <h3 data-i18n="about_h3">What you get</h3>
+        <ul>
+          <li data-i18n="about_li1">Quick, easy-to-learn games you can play in short sessions</li>
+          <li data-i18n="about_li2">Colorful pixel and hand-drawn art</li>
+          <li data-i18n="about_li3">No account needed; the games work offline</li>
+          <li data-i18n="about_li4">Free to play, with optional one-time upgrades in some games</li>
+        </ul>
+        <p data-i18n="about_p2">New games are added over time. Check back soon!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 data-i18n="support_h">Support</h2>
+        <p data-i18n-html="support_p">Need help with Game Hub or any of our other games? Email <a href="mailto:vudinhhuyit@gmail.com?subject=Game%20Hub%20Support">vudinhhuyit@gmail.com</a> and include:</p>
+        <ul>
+          <li data-i18n="support_li1">The name of the game and its version</li>
+          <li data-i18n="support_li2">Your device model and OS version (iOS, iPadOS or Android)</li>
+          <li data-i18n="support_li3">A short description of the problem (a screenshot helps)</li>
+        </ul>
+        <h3 data-i18n="sup_h1">How is my progress saved?</h3>
+        <p data-i18n="sup_p1">Progress is stored only on your device. Deleting or uninstalling a game also deletes its unlocked levels and best scores.</p>
+        <h3 data-i18n="sup_h2">How do I turn off sound?</h3>
+        <p data-i18n="sup_p2">Open the settings or pause menu inside the game and switch sound off.</p>
+        <h3 data-i18n="sup_h3">I bought an upgrade but it's missing</h3>
+        <p data-i18n="sup_p3">Use the "Restore Purchases" button in the game, while signed in with the Apple ID or Google account you bought with. Purchases are handled by Apple (App Store) or Google (Google Play) and tied to that account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 data-i18n="priv_h">Privacy Policy</h2>
+        <p class="muted" data-i18n="priv_updated">Last updated: December 12, 2026</p>
+        <h3 data-i18n="priv_scope_h">Who this policy covers</h3>
+        <p data-i18n="priv_scope_p">This policy applies to Game Hub and to the other games and apps we publish on iOS (App Store) and Android (Google Play) that link to this page. Where something applies to only one platform, we say so.</p>
+        <h3 data-i18n="priv_web_h">This website</h3>
+        <p data-i18n="priv_web_p">This page does not use cookies, trackers or analytics, and does not collect personal data. Your language choice is saved only in your browser.</p>
+        <h3 data-i18n="priv_app_h">Our apps</h3>
+        <p data-i18n="priv_app_p">The games have no accounts and do not ask for your name, email or other personal details. We do not collect your game progress: it stays on your device. Depending on the game and the platform, these third-party services are used:</p>
+        <ul>
+          <li data-i18n-html="priv_li1"><strong>Google AdMob</strong> shows the ads. It may collect device identifiers (such as the advertising identifier on iOS or the advertising ID on Android, if you allow it), IP address, approximate location and ad interaction data to serve and measure ads and prevent fraud.</li>
+          <li data-i18n-html="priv_li2"><strong>Firebase Analytics</strong> records anonymous usage events (for example a level started or finished) and device and app information to help us improve the games.</li>
+          <li data-i18n-html="priv_li3"><strong>Firebase Crashlytics</strong> records crash reports with technical details such as device model, operating system version and the state of the app at the time of the crash, only to fix bugs.</li>
+          <li data-i18n-html="priv_li4"><strong>Apple In-App Purchase and Google Play Billing</strong> – purchases are processed by Apple or Google. We never see your payment details.</li>
+        </ul>
+        <p data-i18n="priv_app_p2">Not every game uses every service above.</p>
+        <h3 data-i18n="priv_ads_h">Advertising and your choices</h3>
+        <p data-i18n="priv_ads_p1">On iPhone and iPad, a game may ask on first launch, through the system “Allow tracking” dialog, whether ads may be personalized. If you decline, you still see ads, but they are not personalized. You can change this at any time in iOS Settings → Privacy &amp; Security → Tracking.</p>
+        <p data-i18n="priv_ads_android">On Android, Google uses your advertising ID to personalize ads. You can reset or delete it, or opt out of ads personalization, at any time in your device’s Settings, usually under Privacy → Ads (the exact path varies by device).</p>
+        <p data-i18n="priv_ads_p2">Where required by law (for example in the European Economic Area and the United Kingdom), a consent form from Google lets you choose how ad data is used before ads are requested.</p>
+        <p data-i18n-html="priv_ads_p3">You can remove ads in games that offer a one-time Pro or Premium purchase. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s policy on how it uses data from apps that use its services</a>.</p>
+        <h3 data-i18n="priv_dev_h">Data stored on your device</h3>
+        <p data-i18n="priv_dev_p">Progress, unlocked levels, best scores and stars, replay counts, purchases, and sound and language settings are stored on your device. This data stays on your device and is removed when you delete or uninstall the app or use a game’s “Clear progress” option, where available. If you back up your device (iCloud on iPhone and iPad, Google backup on Android), the system may include this data in that backup, which Apple or Google manages, not us.</p>
+        <h3 data-i18n="priv_rights_h">Your choices and data requests</h3>
+        <p data-i18n="priv_rights_p">The apps have no accounts, so we usually cannot link analytics or crash data to you personally. If you have a question about your data, or want us to delete anything we hold about you, email us with the game name and your device model and we will help.</p>
+        <h3 data-i18n="priv_kid_h">Children's privacy</h3>
+        <p data-i18n="priv_kid_p">The games are for a general audience and are not directed to children under 13. We do not knowingly collect personal information from children. Ads are served by Google AdMob and limited by the settings above. Parents can remove all ads with a one-time purchase where a game offers one. If you believe a child has given us personal information, email us and we will delete it.</p>
+        <h3 data-i18n="priv_chg_h">Changes to this policy</h3>
+        <p data-i18n="priv_chg_p">Changes are posted on this page with an updated date.</p>
+        <h3 data-i18n="priv_contact_h">Contact</h3>
+        <p><a href="mailto:vudinhhuyit@gmail.com?subject=Game%20Hub%20Privacy">vudinhhuyit@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-i18n="footer_brand">© 2026 Game Hub</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.05 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
