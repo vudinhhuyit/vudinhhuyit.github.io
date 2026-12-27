@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5fbf7">
-<meta name="description" content="Sudoku Universe — khám phá Sudoku Cổ điển và 8 biến thể, 4 cấp độ khó, thử thách hằng ngày và 20 ngôn ngữ.">
+<meta name="description" content="Sudoku Universe — khám phá Sudoku Cổ điển và 19 biến thể, 4 cấp độ khó, thử thách hằng ngày và 20 ngôn ngữ.">
 <title>Sudoku Universe — Khám phá tư duy logic</title>
 <style>
 :root{--green:#16834b;--green2:#e3f5e9;--ink:#17251d;--muted:#68776e;--line:#e4ece6;--paper:#fff;--bg:#f5faf6}
@@ -40,9 +40,9 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <img class="heroimg" src="assets/header-search.png" alt="Hình ảnh giới thiệu Sudoku Universe">
 </div>
 <div class="stats">
-<div class="stat"><strong>9</strong><span>Chế độ Sudoku</span></div><div class="stat"><strong>4</strong><span>Cấp độ khó</span></div><div class="stat"><strong>20</strong><span>Ngôn ngữ</span></div>
+<div class="stat"><strong>20</strong><span>Chế độ Sudoku</span></div><div class="stat"><strong>4</strong><span>Cấp độ khó</span></div><div class="stat"><strong>20</strong><span>Ngôn ngữ</span></div>
 </div>
-<section id="modes"><div class="sectionhead"><div class="eyebrow">Tìm thử thách tiếp theo</div><h2>Một chế độ cổ điển. Tám cách tư duy mới.</h2><p>Mỗi chế độ phát triển từ luật Sudoku quen thuộc và bổ sung một quy tắc riêng để bạn chinh phục.</p></div>
+<section id="modes"><div class="sectionhead"><div class="eyebrow">Tìm thử thách tiếp theo</div><h2>Một chế độ cổ điển. Mười chín cách tư duy mới.</h2><p>Mỗi chế độ phát triển từ luật Sudoku quen thuộc và bổ sung một quy tắc riêng để bạn chinh phục.</p></div>
 <div class="grid">
 <div class="card"><span class="num">01 · CLASSIC</span><h3>Sudoku Cổ điển</h3><p>Điền các chữ số 1–9 vào mỗi hàng, cột và ô vuông 3×3 sao cho không có chữ số nào lặp lại.</p></div>
 <div class="card"><span class="num">02 · DIAGONAL</span><h3>Sudoku Đường chéo</h3><p>Hai đường chéo chính cũng phải chứa đầy đủ các chữ số từ 1 đến 9.</p></div>
@@ -53,6 +53,17 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <div class="card"><span class="num">07 · WINDOKU</span><h3>Sudoku Windoku</h3><p>Bốn vùng 3×3 bổ sung cũng phải chứa đầy đủ các chữ số 1–9.</p></div>
 <div class="card"><span class="num">08 · NON-CONSECUTIVE</span><h3>Sudoku Không Liên tiếp</h3><p>Các ô liền kề theo chiều ngang hoặc dọc không được chứa hai số liên tiếp.</p></div>
 <div class="card"><span class="num">09 · ODD-EVEN</span><h3>Sudoku Chẵn – Lẻ</h3><p>Các ô được đánh dấu chỉ nhận chữ số lẻ hoặc chữ số chẵn theo ký hiệu.</p></div>
+<div class="card"><span class="num">10 · ASTERISK</span><h3>Sudoku Dấu sao</h3><p>Chín ô có dấu sao cũng phải chứa đầy đủ các chữ số 1–9.</p></div>
+<div class="card"><span class="num">11 · JIGSAW</span><h3>Sudoku Ghép hình</h3><p>Các vùng có viền đậm thay cho ô vuông 3×3, mỗi vùng chứa đủ các chữ số 1–9.</p></div>
+<div class="card"><span class="num">12 · RENBAN</span><h3>Sudoku Renban</h3><p>Mỗi đường kẻ chứa các số liên tiếp, không lặp lại, theo thứ tự bất kỳ.</p></div>
+<div class="card"><span class="num">13 · PALINDROME</span><h3>Sudoku Đối xứng</h3><p>Mỗi đường kẻ đọc từ hai đầu đều cho cùng một dãy số.</p></div>
+<div class="card"><span class="num">14 · QUADRUPLE</span><h3>Sudoku Bộ bốn</h3><p>Các số trong mỗi vòng tròn phải xuất hiện ở bốn ô xung quanh.</p></div>
+<div class="card"><span class="num">15 · LITTLE KILLER</span><h3>Sudoku Little Killer</h3><p>Số bên ngoài bảng là tổng các chữ số trên đường chéo mà mũi tên chỉ tới; các chữ số có thể lặp lại.</p></div>
+<div class="card"><span class="num">16 · TRIANGLE</span><h3>Sudoku Tam giác</h3><p>Mỗi tam giác lớn chứa các chữ số 1–9; các ô thẳng hàng theo ba hướng không được lặp số.</p></div>
+<div class="card"><span class="num">17 · HEXAGON 37</span><h3>Sudoku Lục giác 37</h3><p>Ô giữa và sáu ô kề nó chứa các chữ số 1–7; các ô thẳng hàng theo ba hướng không được lặp số.</p></div>
+<div class="card"><span class="num">18 · HEXAGON 49</span><h3>Sudoku Lục giác 49</h3><p>Mỗi vùng có viền chứa các chữ số 1–7; các ô thẳng hàng theo ba hướng không được lặp số.</p></div>
+<div class="card"><span class="num">19 · HEXAGON 81</span><h3>Sudoku Lục giác 81</h3><p>Mỗi vùng có viền chứa các chữ số 1–9; các ô thẳng hàng theo ba hướng không được lặp số.</p></div>
+<div class="card"><span class="num">20 · TRIANGLE STAR</span><h3>Sudoku Ngôi sao tam giác</h3><p>Mỗi tam giác lớn chứa các chữ số 1–9; các dải tam giác theo ba hướng không được lặp số.</p></div>
 </div></section>
 <section><div class="sectionhead"><div class="eyebrow">Thử thách theo nhịp độ của bạn</div><h2>Bốn cấp độ. Không ngừng tiến bộ.</h2><p>Dù bạn mới làm quen với Sudoku hay đang rèn luyện các kỹ thuật nâng cao, hãy chọn cấp độ phù hợp với mình.</p></div>
 <div class="levels"><div class="level"><strong>Dễ</strong><span>Làm quen và tự tin</span></div><div class="level"><strong>Trung bình</strong><span>Tìm nhịp độ phù hợp</span></div><div class="level"><strong>Khó</strong><span>Rèn luyện tư duy</span></div><div class="level"><strong>Chuyên gia</strong><span>Chinh phục thử thách</span></div></div></section>
@@ -63,7 +74,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <figure><img class="shot" src="assets/iphone-03-home.png" alt="Màn hình Sudoku hằng ngày"><figcaption class="shotcap">Thử thách mới mỗi ngày</figcaption></figure>
 <figure><img class="shot" src="assets/iphone-04-passport.png" alt="Hộ chiếu câu đố"><figcaption class="shotcap">Duy trì chuỗi ngày chơi</figcaption></figure>
 <figure><img class="shot" src="assets/iphone-05-stats.png" alt="Thống kê Sudoku"><figcaption class="shotcap">Theo dõi tiến bộ</figcaption></figure>
-<figure><img class="shot" src="assets/iphone-07-modes.png" alt="Chế độ Sudoku"><figcaption class="shotcap">Khám phá cả 9 chế độ</figcaption></figure>
+<figure><img class="shot" src="assets/iphone-07-modes.png" alt="Chế độ Sudoku"><figcaption class="shotcap">Khám phá cả 20 chế độ</figcaption></figure>
 </div></section>
 <section id="languages"><div class="sectionhead"><div class="eyebrow">Chơi bằng ngôn ngữ của bạn</div><h2>Dành cho cộng đồng toàn cầu.</h2><p>Sudoku Universe hỗ trợ 20 ngôn ngữ, giúp bạn tập trung giải đố dù đang ở bất cứ đâu.</p></div>
 <div class="languages">
@@ -77,7 +88,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 (() => {
   const translations = {
     vi: {
-      meta: "Sudoku Universe — khám phá Sudoku Cổ điển và 8 biến thể, 4 cấp độ khó, thử thách hằng ngày và 20 ngôn ngữ.",
+      meta: "Sudoku Universe — khám phá Sudoku Cổ điển và 19 biến thể, 4 cấp độ khó, thử thách hằng ngày và 20 ngôn ngữ.",
       title: "Sudoku Universe — Khám phá tư duy logic",
       nav: ["Chế độ","Hình ảnh","Ngôn ngữ","Tải xuống"],
       eyebrow: ["Thế giới câu đố tư duy","Tìm thử thách tiếp theo","Thử thách theo nhịp độ của bạn","Tập trung trong từng ván chơi","Chơi bằng ngôn ngữ của bạn"],
@@ -85,7 +96,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       lead: "Khám phá lại niềm vui Sudoku. Bắt đầu với chế độ Cổ điển quen thuộc, rồi thử sức với những luật chơi mới, gợi ý hữu ích và câu đố mỗi ngày dành cho mọi trình độ.",
       buttons: ["Tải trên App Store","Tải trên Google Play","Khám phá các chế độ ↓"],
       stats: ["Chế độ Sudoku","Cấp độ khó","Ngôn ngữ"],
-      modeTitle: "Một chế độ cổ điển. Tám cách tư duy mới.",
+      modeTitle: "Một chế độ cổ điển. Mười chín cách tư duy mới.",
       modeIntro: "Mỗi chế độ phát triển từ luật Sudoku quen thuộc và bổ sung một quy tắc riêng để bạn chinh phục.",
       modes: [
         ["Sudoku Cổ điển","Điền các chữ số 1–9 vào mỗi hàng, cột và ô vuông 3×3 sao cho không có chữ số nào lặp lại."],
@@ -96,21 +107,32 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
         ["Sudoku Chống Vua","Các ô tiếp xúc nhau theo đường chéo không được chứa cùng một chữ số."],
         ["Sudoku Windoku","Bốn vùng 3×3 bổ sung cũng phải chứa đầy đủ các chữ số 1–9."],
         ["Sudoku Không Liên tiếp","Các ô liền kề theo chiều ngang hoặc dọc không được chứa hai số liên tiếp."],
-        ["Sudoku Chẵn – Lẻ","Các ô được đánh dấu chỉ nhận chữ số lẻ hoặc chữ số chẵn theo ký hiệu."]
+        ["Sudoku Chẵn – Lẻ","Các ô được đánh dấu chỉ nhận chữ số lẻ hoặc chữ số chẵn theo ký hiệu."],
+        ["Sudoku Dấu sao","Chín ô có dấu sao cũng phải chứa đầy đủ các chữ số 1–9."],
+        ["Sudoku Ghép hình","Các vùng có viền đậm thay cho ô vuông 3×3, mỗi vùng chứa đủ các chữ số 1–9."],
+        ["Sudoku Renban","Mỗi đường kẻ chứa các số liên tiếp, không lặp lại, theo thứ tự bất kỳ."],
+        ["Sudoku Đối xứng","Mỗi đường kẻ đọc từ hai đầu đều cho cùng một dãy số."],
+        ["Sudoku Bộ bốn","Các số trong mỗi vòng tròn phải xuất hiện ở bốn ô xung quanh."],
+        ["Sudoku Little Killer","Số bên ngoài bảng là tổng các chữ số trên đường chéo mà mũi tên chỉ tới; các chữ số có thể lặp lại."],
+        ["Sudoku Tam giác","Mỗi tam giác lớn chứa các chữ số 1–9; các ô thẳng hàng theo ba hướng không được lặp số."],
+        ["Sudoku Lục giác 37","Ô giữa và sáu ô kề nó chứa các chữ số 1–7; các ô thẳng hàng theo ba hướng không được lặp số."],
+        ["Sudoku Lục giác 49","Mỗi vùng có viền chứa các chữ số 1–7; các ô thẳng hàng theo ba hướng không được lặp số."],
+        ["Sudoku Lục giác 81","Mỗi vùng có viền chứa các chữ số 1–9; các ô thẳng hàng theo ba hướng không được lặp số."],
+        ["Sudoku Ngôi sao tam giác","Mỗi tam giác lớn chứa các chữ số 1–9; các dải tam giác theo ba hướng không được lặp số."]
       ],
       levelsTitle: "Bốn cấp độ. Không ngừng tiến bộ.",
       levelsIntro: "Dù bạn mới làm quen với Sudoku hay đang rèn luyện các kỹ thuật nâng cao, hãy chọn cấp độ phù hợp với mình.",
       levels: [["Dễ","Làm quen và tự tin"],["Trung bình","Tìm nhịp độ phù hợp"],["Khó","Rèn luyện tư duy"],["Chuyên gia","Chinh phục thử thách"]],
       screensTitle: "Không gian thư thái cho tư duy sáng rõ.",
       screensIntro: "Trải nghiệm bàn chơi trực quan, lời giải thích hữu ích, tiến trình mỗi ngày và thống kê chi tiết.",
-      captions: ["Bàn chơi tối ưu cho thao tác","Gợi ý giúp bạn hiểu cách suy luận","Thử thách mới mỗi ngày","Duy trì chuỗi ngày chơi","Theo dõi tiến bộ","Khám phá cả 9 chế độ"],
+      captions: ["Bàn chơi tối ưu cho thao tác","Gợi ý giúp bạn hiểu cách suy luận","Thử thách mới mỗi ngày","Duy trì chuỗi ngày chơi","Theo dõi tiến bộ","Khám phá cả 20 chế độ"],
       languagesTitle: "Dành cho cộng đồng toàn cầu.",
       languagesIntro: "Sudoku Universe hỗ trợ 20 ngôn ngữ, giúp bạn tập trung giải đố dù đang ở bất cứ đâu.",
       ctaTitle: "Sẵn sàng khám phá tư duy logic?",
       ctaIntro: "Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn."
     },
     en: {
-      meta: "Sudoku Universe — explore Classic Sudoku and eight logic variants, four difficulty levels, daily challenges and 20 languages.",
+      meta: "Sudoku Universe — explore Classic Sudoku and 19 logic variants, four difficulty levels, daily challenges and 20 languages.",
       title: "Sudoku Universe — Explore the Logic",
       nav: ["Modes","Screenshots","Languages","Download"],
       eyebrow: ["A world of logic puzzles","Find your next challenge","Your pace, your challenge","Made for focused play","Play in your language"],
@@ -118,7 +140,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       lead: "Rediscover the joy of Sudoku. Start with the timeless Classic, then explore fresh rules, thoughtful hints and daily puzzles designed for every skill level.",
       buttons: ["Download on the App Store","Get it on Google Play","Explore the modes ↓"],
       stats: ["Sudoku modes","Difficulty levels","App languages"],
-      modeTitle: "One classic. Eight new ways to think.",
+      modeTitle: "One classic. Nineteen new ways to think.",
       modeIntro: "Every mode builds on familiar Sudoku logic and adds a distinctive rule to master.",
       modes: [
         ["Classic Sudoku","Fill every row, column and 3×3 box with digits 1–9, without repeats."],
@@ -129,14 +151,25 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
         ["Anti-King","Cells touching diagonally cannot contain the same digit."],
         ["Windoku","Four additional 3×3 windows must each contain digits 1–9."],
         ["Non-Consecutive","Orthogonally adjacent cells cannot hold consecutive numbers."],
-        ["Odd-Even","Marked cells accept only odd or only even digits, as indicated."]
+        ["Odd-Even","Marked cells accept only odd or only even digits, as indicated."],
+        ["Asterisk","The nine star cells must also contain digits 1–9."],
+        ["Jigsaw","Outlined regions replace the 3×3 boxes, and each contains digits 1–9."],
+        ["Renban","Each line holds consecutive digits, without repeats, in any order."],
+        ["Palindrome","Each line reads the same from either end."],
+        ["Quadruple","The digits in each circle must appear in the four cells around it."],
+        ["Little Killer","Each number outside the grid is the sum of the diagonal its arrow points along; digits may repeat."],
+        ["Triangle","Each large triangle contains digits 1–9, and straight lines in three directions never repeat a digit."],
+        ["Hexagon 37","The centre and its six neighbours contain digits 1–7, and lines in three directions never repeat a digit."],
+        ["Hexagon 49","Each outlined region contains digits 1–7, and lines in three directions never repeat a digit."],
+        ["Hexagon 81","Each outlined region contains digits 1–9, and lines in three directions never repeat a digit."],
+        ["Triangle Star","Each large triangle contains digits 1–9, and strips of triangles in three directions never repeat a digit."]
       ],
       levelsTitle: "Four levels. Room to grow.",
       levelsIntro: "Whether you are learning the basics or refining advanced techniques, choose the challenge that feels right.",
       levels: [["Easy","Build confidence"],["Medium","Find your rhythm"],["Hard","Sharpen your logic"],["Expert","Master the challenge"]],
       screensTitle: "A calm space for clear thinking.",
       screensIntro: "Enjoy a clear board, helpful explanations, daily progress and detailed statistics.",
-      captions: ["A board made for your thumb","Hints that explain the logic","A fresh puzzle every day","Keep your streak going","See your progress","Explore all nine modes"],
+      captions: ["A board made for your thumb","Hints that explain the logic","A fresh puzzle every day","Keep your streak going","See your progress","Explore all 20 modes"],
       languagesTitle: "Built for a global community.",
       languagesIntro: "Sudoku Universe supports 20 languages so you can focus on the puzzle, wherever you are.",
       ctaTitle: "Ready to explore the logic?",
