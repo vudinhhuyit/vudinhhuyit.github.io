@@ -1,3 +1,4 @@
+// When you change this file, bump the ?v= in both pages, or browsers may pair new HTML with an old cached copy.
 // Used by index.html and privacy/index.html. English lives in those pages (read from the DOM at load). The other 7 languages are below.
 (function () {
   var MAIL = '<a href="mailto:vudinhhuyit@gmail.com?subject=Game%20Hub%20Support">vudinhhuyit@gmail.com</a>';
