@@ -187,6 +187,10 @@
   }
 </style>
 <script>
+  // The policy used to live at #privacy; store listings and apps still link there.
+  if (location.hash === "#privacy") location.replace("privacy/" + location.search);
+</script>
+<script>
   // Pick the language before first paint: ?lang= > saved choice > browser language.
   (function () {
     var supported = ["en", "vi", "zh", "ja", "ko", "es", "pt", "ru"];
@@ -212,7 +216,7 @@
       <a href="#games" hidden data-i18n="nav_games">Games</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#support" data-i18n="nav_support">Support</a>
-      <a href="#privacy" data-i18n="nav_privacy">Privacy Policy</a>
+      <a href="privacy/" data-i18n="nav_privacy">Privacy Policy</a>
       <div class="lang-switch">
         <select id="lang-select" aria-label="Language">
           <option value="en">English</option>
@@ -404,39 +408,8 @@
     <div class="wrap">
       <div class="panel reveal">
         <h2 data-i18n="priv_h">Privacy Policy</h2>
-        <p class="muted" data-i18n="priv_updated">Last updated: December 24, 2026</p>
-        <h3 data-i18n="priv_scope_h">Who this policy covers</h3>
-        <p data-i18n="priv_scope_p">This policy applies to Game Hub and to the other games and apps we publish on iOS (App Store) and Android (Google Play) that link to this page. Where something applies to only one platform, we say so.</p>
-        <h3 data-i18n="priv_web_h">This website</h3>
-        <p data-i18n="priv_web_p">This page does not use cookies, trackers or analytics, and does not collect personal data. Your language choice is saved only in your browser.</p>
-        <h3 data-i18n="priv_app_h">Our apps</h3>
-        <p data-i18n="priv_app_p">The games have no accounts and do not ask for your name, email or other personal details. We do not collect your game progress: it stays on your device. Depending on the game and the platform, these third-party services are used:</p>
-        <ul>
-          <li data-i18n-html="priv_li1"><strong>Google AdMob</strong> shows the ads. It may collect device identifiers (such as the advertising identifier on iOS or the advertising ID on Android, if you allow it), IP address, approximate location and ad interaction data to serve and measure ads and prevent fraud.</li>
-          <li data-i18n-html="priv_li2"><strong>Firebase Analytics</strong> records anonymous usage events (for example a level started or finished) and device and app information to help us improve the games.</li>
-          <li data-i18n-html="priv_li3"><strong>Firebase Crashlytics</strong> records crash reports with technical details such as device model, operating system version and the state of the app at the time of the crash, only to fix bugs.</li>
-          <li data-i18n-html="priv_li4"><strong>Apple In-App Purchase and Google Play Billing</strong> – purchases are processed by Apple or Google. We never see your payment details.</li>
-        </ul>
-        <p data-i18n="priv_app_p2">Not every game uses every service above.</p>
-        <h3 data-i18n="priv_ads_h">Advertising and your choices</h3>
-        <p data-i18n="priv_ads_p1">On iPhone and iPad, a game may ask on first launch, through the system “Allow tracking” dialog, whether ads may be personalized. If you decline, you still see ads, but they are not personalized. You can change this at any time in iOS Settings → Privacy &amp; Security → Tracking.</p>
-        <p data-i18n="priv_ads_android">On Android, Google uses your advertising ID to personalize ads. You can reset or delete it, or opt out of ads personalization, at any time in your device’s Settings, usually under Privacy → Ads (the exact path varies by device).</p>
-        <p data-i18n="priv_ads_p2">Where required by law (for example in the European Economic Area and the United Kingdom), a consent form from Google lets you choose how ad data is used before ads are requested.</p>
-        <p data-i18n-html="priv_ads_p3">You can remove ads in games that offer a one-time Pro or Premium purchase. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s policy on how it uses data from apps that use its services</a>.</p>
-        <h3 data-i18n="priv_iap_h">In-app purchases</h3>
-        <p data-i18n="priv_iap_p1">Payment is handled by Apple (App Store) or Google (Google Play) under their own privacy policies. We do not receive or store your card number or other payment details. The game uses purchase information from the store only to unlock what you bought, and saves that status on your device.</p>
-        <p data-i18n="priv_iap_p2">In games that use Firebase Analytics, basic purchase information (product, price, currency and quantity) may be recorded for statistics, without your name or payment details.</p>
-        <p data-i18n="priv_iap_p3">If you reinstall a game or change devices, use the “Restore Purchases” button in the game while signed in with the account you bought with.</p>
-        <h3 data-i18n="priv_dev_h">Data stored on your device</h3>
-        <p data-i18n="priv_dev_p">Progress, unlocked levels, best scores and stars, replay counts, the status of upgrades you bought, and sound and language settings are stored on your device. This data stays on your device and is removed when you delete or uninstall the app or use a game’s “Clear progress” option, where available. If you back up your device (iCloud on iPhone and iPad, Google backup on Android), the system may include this data in that backup, which Apple or Google manages, not us.</p>
-        <h3 data-i18n="priv_rights_h">Your choices and data requests</h3>
-        <p data-i18n="priv_rights_p">The apps have no accounts, so we usually cannot link analytics or crash data to you personally. If you have a question about your data, or want us to delete anything we hold about you, email us with the game name and your device model and we will help.</p>
-        <h3 data-i18n="priv_kid_h">Children's privacy</h3>
-        <p data-i18n="priv_kid_p">The games are for a general audience and are not directed to children under 13. We do not knowingly collect personal information from children. Ads are served by Google AdMob and limited by the settings above. Parents can remove all ads with a one-time purchase where a game offers one. If you believe a child has given us personal information, email us and we will delete it.</p>
-        <h3 data-i18n="priv_chg_h">Changes to this policy</h3>
-        <p data-i18n="priv_chg_p">Changes are posted on this page with an updated date.</p>
-        <h3 data-i18n="priv_contact_h">Contact</h3>
-        <p><a href="mailto:vudinhhuyit@gmail.com?subject=Game%20Hub%20Privacy">vudinhhuyit@gmail.com</a></p>
+        <p data-i18n-html="priv_intro">This is the privacy policy of the app <strong>Game Hub: More Games-One Place</strong> (also called 2D Game Hub) on Google Play and the App Store, published by the developer <strong>Vu Dinh Huy</strong> (“we”, “us”).</p>
+        <p><a href="privacy/" data-i18n="priv_link">Read the full Privacy Policy</a></p>
       </div>
     </div>
   </section>

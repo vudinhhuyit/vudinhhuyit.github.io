@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-page="privacy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Game Hub: More Games-One Place</title>
+<meta name="description" content="This is the privacy policy of the app Game Hub: More Games-One Place (also called 2D Game Hub) on Google Play and the App Store, published by the developer Vu Dinh Huy (“we”, “us”).">
+<link rel="canonical" href="https://vudinhhuyit.github.io/2D-Game-Hub-App-Support/privacy/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #141117; --card: #221d27; --ink: #f3eef6; --muted: #a59cad; --line: #332c3a; --accent: #fcf1ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: var(--ink); }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  select { font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin: 16px 0; }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 19px; line-height: 1.35; margin: 28px 0 6px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .muted, footer { color: var(--muted); font-size: 14px; }
+  footer { padding: 16px 0 40px; text-align: center; }
+  @media (max-width: 560px) { .wrap { padding: 0 16px; } .panel { padding: 22px 18px; } }
+</style>
+<script>
+  // Pick the language before first paint: ?lang= > saved choice > browser language.
+  (function () {
+    var supported = ["en", "vi", "zh", "ja", "ko", "es", "pt", "ru"];
+    var lang = new URLSearchParams(location.search).get("lang");
+    if (supported.indexOf(lang) < 0) { try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; } }
+    if (supported.indexOf(lang) < 0) {
+      var n = (navigator.language || "en").toLowerCase().slice(0, 2);
+      lang = supported.indexOf(n) >= 0 ? n : "en";
+    }
+    document.documentElement.lang = lang;
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt=""><span>Game Hub</span></a>
+    <select id="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="zh">简体中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="ru">Русский</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="panel">
+    <h1 data-i18n="priv_h">Privacy Policy</h1>
+    <p class="muted" data-i18n="priv_updated">Last updated: December 27, 2026</p>
+    <p data-i18n-html="priv_intro">This is the privacy policy of the app <strong>Game Hub: More Games-One Place</strong> (also called 2D Game Hub) on Google Play and the App Store, published by the developer <strong>Vu Dinh Huy</strong> (“we”, “us”).</p>
+    <h2 data-i18n="priv_scope_h">Who this policy covers</h2>
+    <p data-i18n="priv_scope_p">This policy applies to Game Hub and to the other games and apps we publish on iOS (App Store) and Android (Google Play) that link to this page. Where something applies to only one platform, we say so.</p>
+    <h2 data-i18n="priv_web_h">This website</h2>
+    <p data-i18n="priv_web_p">This page does not use cookies, trackers or analytics, and does not collect personal data. Your language choice is saved only in your browser.</p>
+    <h2 data-i18n="priv_app_h">Our apps</h2>
+    <p data-i18n="priv_app_p">The games have no accounts and do not ask for your name, email or other personal details. We do not collect your game progress: it stays on your device. Depending on the game and the platform, these third-party services are used:</p>
+    <ul>
+      <li data-i18n-html="priv_li1"><strong>Google AdMob</strong> shows the ads. It may collect device identifiers (such as the advertising identifier on iOS or the advertising ID on Android, if you allow it), IP address, approximate location and ad interaction data to serve and measure ads and prevent fraud.</li>
+      <li data-i18n-html="priv_li2"><strong>Firebase Analytics</strong> records anonymous usage events (for example a level started or finished) and device and app information to help us improve the games.</li>
+      <li data-i18n-html="priv_li3"><strong>Firebase Crashlytics</strong> records crash reports with technical details such as device model, operating system version and the state of the app at the time of the crash, only to fix bugs.</li>
+      <li data-i18n-html="priv_li4"><strong>Apple In-App Purchase and Google Play Billing</strong> – purchases are processed by Apple or Google. We never see your payment details.</li>
+    </ul>
+    <p data-i18n="priv_app_p2">Not every game uses every service above.</p>
+    <h2 data-i18n="priv_ads_h">Advertising and your choices</h2>
+    <p data-i18n="priv_ads_p1">On iPhone and iPad, a game may ask on first launch, through the system “Allow tracking” dialog, whether ads may be personalized. If you decline, you still see ads, but they are not personalized. You can change this at any time in iOS Settings → Privacy &amp; Security → Tracking.</p>
+    <p data-i18n="priv_ads_android">On Android, Google uses your advertising ID to personalize ads. You can reset or delete it, or opt out of ads personalization, at any time in your device’s Settings, usually under Privacy → Ads (the exact path varies by device).</p>
+    <p data-i18n="priv_ads_p2">Where required by law (for example in the European Economic Area and the United Kingdom), a consent form from Google lets you choose how ad data is used before ads are requested.</p>
+    <p data-i18n-html="priv_ads_p3">You can remove ads in games that offer a Pro or Premium purchase. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s policy on how it uses data from apps that use its services</a>.</p>
+    <h2 data-i18n="priv_iap_h">In-app purchases</h2>
+    <p data-i18n="priv_iap_p1">Payment is handled by Apple (App Store) or Google (Google Play) under their own privacy policies. We do not receive or store your card number or other payment details. The game uses purchase information from the store only to unlock what you bought, and saves that status on your device.</p>
+    <p data-i18n="priv_iap_p2">In games that use Firebase Analytics, basic purchase information (product, price, currency and quantity) may be recorded for statistics, without your name or payment details.</p>
+    <p data-i18n="priv_iap_p3">If you reinstall a game or change devices, use the “Restore Purchases” button in the game while signed in with the account you bought with.</p>
+    <h2 data-i18n="priv_dev_h">Data stored on your device</h2>
+    <p data-i18n="priv_dev_p">Progress, unlocked levels, best scores and stars, replay counts, the status of upgrades you bought, and sound and language settings are stored on your device. This data stays on your device and is removed when you delete or uninstall the app or use a game’s “Clear progress” option, where available. If you back up your device (iCloud on iPhone and iPad, Google backup on Android), the system may include this data in that backup, which Apple or Google manages, not us.</p>
+    <h2 data-i18n="priv_sec_h">How data is protected</h2>
+    <p data-i18n="priv_sec_p">AdMob and Firebase send data over encrypted connections (HTTPS). Game progress and settings are kept in the app’s private storage on your device.</p>
+    <h2 data-i18n="priv_ret_h">Data retention and deletion</h2>
+    <p data-i18n="priv_ret_p">Data on your device is kept until you clear it or uninstall the app. Data collected by AdMob and Firebase is kept by Google under its own rules; for example, Crashlytics keeps crash reports for 90 days. You can email us at any time to ask for data to be deleted.</p>
+    <h2 data-i18n="priv_rights_h">Your choices and data requests</h2>
+    <p data-i18n="priv_rights_p">The apps have no accounts, so we usually cannot link analytics or crash data to you personally. If you have a question about your data, or want us to delete anything we hold about you, email us with the game name and your device model and we will help.</p>
+    <h2 data-i18n="priv_kid_h">Children's privacy</h2>
+    <p data-i18n="priv_kid_p">The games are for a general audience and are not directed to children under 13. We do not knowingly collect personal information from children. Ads are served by Google AdMob and limited by the settings above. Parents can remove all ads with a purchase where a game offers one. If you believe a child has given us personal information, email us and we will delete it.</p>
+    <h2 data-i18n="priv_chg_h">Changes to this policy</h2>
+    <p data-i18n="priv_chg_p">Changes are posted on this page with an updated date.</p>
+    <h2 data-i18n="priv_contact_h">Contact</h2>
+    <p><strong>Vu Dinh Huy</strong><br><a href="mailto:vudinhhuyit@gmail.com?subject=Game%20Hub%20Privacy">vudinhhuyit@gmail.com</a></p>
+  </article>
+</main>
+
+<footer>© 2026 Vu Dinh Huy · Game Hub</footer>
+
+<script src="../i18n.js"></script>
+</body>
+</html>
