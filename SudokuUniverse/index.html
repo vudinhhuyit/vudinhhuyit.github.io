@@ -21,7 +21,7 @@ section{padding:55px 0}.sectionhead{text-align:center;max-width:680px;margin:0 a
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}.card .num{font-size:12px;color:var(--green);font-weight:800}.card h3{margin:5px 0;font-size:18px}.card p{color:var(--muted);margin:0;font-size:14px}
 .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.level{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;text-align:center}.level strong{display:block;font-size:18px}.level span{font-size:13px;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.shot{width:100%;border-radius:15px;border:1px solid var(--line);background:#fff}.shotcap{font-weight:750;margin:8px 0 0}.languages{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}.lang{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px}
-.cta{background:#e7f5eb;border:1px solid #d4eadb;border-radius:24px;padding:38px;text-align:center}.cta h2{margin:0 0 8px;font-size:30px}.cta p{color:var(--muted);margin:0 0 20px}
+.cta{background:#e7f5eb;border:1px solid #d4eadb;border-radius:24px;padding:38px;text-align:center}.cta h2{margin:0 0 8px;font-size:30px}.cta p{color:var(--muted);margin:0 0 20px}.cta .btn{display:inline-block;margin:4px}
 footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:50px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:52px 0 28px;gap:28px}.stats{margin-bottom:28px}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}.levels{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.navlinks a:nth-child(3){display:none}.heroimg{border-radius:16px}.cta{padding:28px 18px}}
@@ -36,7 +36,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <div class="hero">
 <div><div class="eyebrow">Thế giới câu đố tư duy</div><h1>Sudoku,<br>theo một cách mới.</h1>
 <p class="lead">Khám phá lại niềm vui Sudoku. Bắt đầu với chế độ Cổ điển quen thuộc, rồi thử sức với những luật chơi mới, gợi ý hữu ích và câu đố mỗi ngày dành cho mọi trình độ.</p>
-<div class="actions"><a class="btn primary" href="https://apps.apple.com/app/id6840504148">Tải trên App Store</a><a class="btn secondary" href="#modes">Khám phá các chế độ ↓</a></div></div>
+<div class="actions"><a class="btn primary" href="https://apps.apple.com/app/id6840504148">Tải trên App Store</a><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.twodgames.sudokuuniverse">Tải trên Google Play</a><a class="btn secondary" href="#modes">Khám phá các chế độ ↓</a></div></div>
 <img class="heroimg" src="assets/header-search.png" alt="Hình ảnh giới thiệu Sudoku Universe">
 </div>
 <div class="stats">
@@ -69,7 +69,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
 <div class="languages">
 <span class="lang">English</span><span class="lang">简体中文</span><span class="lang">繁體中文</span><span class="lang">हिन्दी</span><span class="lang">Español</span><span class="lang">العربية</span><span class="lang">Français</span><span class="lang">Português</span><span class="lang">Português (Brasil)</span><span class="lang">Bahasa Indonesia</span><span class="lang">Tiếng Việt</span><span class="lang">한국어</span><span class="lang">日本語</span><span class="lang">Русский</span><span class="lang">Deutsch</span><span class="lang">Italiano</span><span class="lang">Türkçe</span><span class="lang">ไทย</span><span class="lang">Polski</span><span class="lang">Nederlands</span>
 </div></section>
-<section id="download"><div class="cta"><h2>Sẵn sàng khám phá tư duy logic?</h2><p>Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn.</p><a class="btn primary" href="https://apps.apple.com/app/id6840504148">Tải Sudoku Universe</a></div></section>
+<section id="download"><div class="cta"><h2>Sẵn sàng khám phá tư duy logic?</h2><p>Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn.</p><a class="btn primary" href="https://apps.apple.com/app/id6840504148">Tải trên App Store</a><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.twodgames.sudokuuniverse">Tải trên Google Play</a></div></section>
 </main>
 <footer class="wrap"><span>© 2026 Sudoku Universe</span></footer>
 
@@ -83,7 +83,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       eyebrow: ["Thế giới câu đố tư duy","Tìm thử thách tiếp theo","Thử thách theo nhịp độ của bạn","Tập trung trong từng ván chơi","Chơi bằng ngôn ngữ của bạn"],
       heroTitle: "Sudoku,<br>theo một cách mới.",
       lead: "Khám phá lại niềm vui Sudoku. Bắt đầu với chế độ Cổ điển quen thuộc, rồi thử sức với những luật chơi mới, gợi ý hữu ích và câu đố mỗi ngày dành cho mọi trình độ.",
-      buttons: ["Tải trên App Store","Khám phá các chế độ ↓"],
+      buttons: ["Tải trên App Store","Tải trên Google Play","Khám phá các chế độ ↓"],
       stats: ["Chế độ Sudoku","Cấp độ khó","Ngôn ngữ"],
       modeTitle: "Một chế độ cổ điển. Tám cách tư duy mới.",
       modeIntro: "Mỗi chế độ phát triển từ luật Sudoku quen thuộc và bổ sung một quy tắc riêng để bạn chinh phục.",
@@ -107,8 +107,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       languagesTitle: "Dành cho cộng đồng toàn cầu.",
       languagesIntro: "Sudoku Universe hỗ trợ 20 ngôn ngữ, giúp bạn tập trung giải đố dù đang ở bất cứ đâu.",
       ctaTitle: "Sẵn sàng khám phá tư duy logic?",
-      ctaIntro: "Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn.",
-      ctaButton: "Tải Sudoku Universe"
+      ctaIntro: "Chọn chế độ, chọn cấp độ và bắt đầu hành trình Sudoku tiếp theo của bạn."
     },
     en: {
       meta: "Sudoku Universe — explore Classic Sudoku and eight logic variants, four difficulty levels, daily challenges and 20 languages.",
@@ -117,7 +116,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       eyebrow: ["A world of logic puzzles","Find your next challenge","Your pace, your challenge","Made for focused play","Play in your language"],
       heroTitle: "Sudoku,<br>reimagined.",
       lead: "Rediscover the joy of Sudoku. Start with the timeless Classic, then explore fresh rules, thoughtful hints and daily puzzles designed for every skill level.",
-      buttons: ["Download on the App Store","Explore the modes ↓"],
+      buttons: ["Download on the App Store","Get it on Google Play","Explore the modes ↓"],
       stats: ["Sudoku modes","Difficulty levels","App languages"],
       modeTitle: "One classic. Eight new ways to think.",
       modeIntro: "Every mode builds on familiar Sudoku logic and adds a distinctive rule to master.",
@@ -141,8 +140,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
       languagesTitle: "Built for a global community.",
       languagesIntro: "Sudoku Universe supports 20 languages so you can focus on the puzzle, wherever you are.",
       ctaTitle: "Ready to explore the logic?",
-      ctaIntro: "Choose a mode, pick your level and enjoy your next Sudoku session.",
-      ctaButton: "Get Sudoku Universe"
+      ctaIntro: "Choose a mode, pick your level and enjoy your next Sudoku session."
     }
   };
   const $ = (selector) => document.querySelector(selector);
@@ -179,7 +177,7 @@ footer{padding:30px 0;color:var(--muted);font-size:13px;border-top:1px solid var
     sections[3].querySelector(".sectionhead p").textContent = t.languagesIntro;
     $(".cta h2").textContent = t.ctaTitle;
     $(".cta p").textContent = t.ctaIntro;
-    $(".cta a").textContent = t.ctaButton;
+    $$(".cta a").forEach((el,i) => setText(el,t.buttons[i]));
     toggle.querySelector("span").textContent = lang.toUpperCase();
     menu.hidden = true;
     toggle.setAttribute("aria-expanded","false");
