@@ -42,10 +42,10 @@
       sup_p3: "Dùng nút \"Khôi phục giao dịch\" trong game, khi đã đăng nhập bằng Apple ID hoặc tài khoản Google bạn đã dùng để mua. Giao dịch do Apple (App Store) hoặc Google (Google Play) xử lý và gắn với tài khoản đó.",
       priv_h: "Chính sách quyền riêng tư",
       priv_updated: "Cập nhật lần cuối: 27/12/2026",
-      priv_intro: "Đây là chính sách quyền riêng tư của ứng dụng <strong>Game Hub: More Games-One Place</strong> (còn gọi là 2D Game Hub) trên Google Play và App Store. Ứng dụng do nhà phát triển <strong>Vu Dinh Huy</strong> (Vũ Đình Huy, “chúng tôi”) phát hành.",
+      priv_intro: "Đây là chính sách quyền riêng tư của hai ứng dụng <strong>Game Hub: More Games-One Place</strong> (còn gọi là 2D Game Hub) và <strong>Sudokuniverse: Sudoku Puzzles</strong> (còn gọi là Sudoku Universe) trên Google Play và App Store. Cả hai do nhà phát triển <strong>Vu Dinh Huy</strong> (Vũ Đình Huy, “chúng tôi”) phát hành, đều có quảng cáo và các gói mua trong ứng dụng không bắt buộc.",
       priv_link: "Đọc toàn bộ chính sách quyền riêng tư",
       priv_scope_h: "Phạm vi áp dụng",
-      priv_scope_p: "Chính sách này áp dụng cho Game Hub và các game, ứng dụng khác do chúng tôi phát hành trên iOS (App Store) và Android (Google Play) có liên kết tới trang này. Điểm nào chỉ áp dụng cho một nền tảng, chúng tôi sẽ nêu rõ.",
+      priv_scope_p: "Chính sách này áp dụng cho Game Hub, Sudokuniverse và các game, ứng dụng khác do chúng tôi phát hành trên iOS (App Store) và Android (Google Play) có liên kết tới trang này. Điểm nào chỉ áp dụng cho một nền tảng, chúng tôi sẽ nêu rõ.",
       priv_web_h: "Trang web này",
       priv_web_p: "Trang này không dùng cookie, trình theo dõi hay phân tích, và không thu thập dữ liệu cá nhân. Lựa chọn ngôn ngữ chỉ được lưu trong trình duyệt của bạn.",
       priv_app_h: "Các ứng dụng của chúng tôi",
@@ -118,10 +118,10 @@
       sup_p3: "请在已登录购买时所用 Apple ID 或 Google 账号的情况下，使用游戏内的“恢复购买”按钮。购买由 Apple（App Store）或 Google（Google Play）处理，并与该账号绑定。",
       priv_h: "隐私政策",
       priv_updated: "最后更新：2026年12月27日",
-      priv_intro: "这是 <strong>Game Hub: More Games-One Place</strong>（又称 2D Game Hub）应用在 Google Play 和 App Store 上的隐私政策。该应用由开发者 <strong>Vu Dinh Huy</strong>（“我们”）发布。",
+      priv_intro: "这是 <strong>Game Hub: More Games-One Place</strong>（又称 2D Game Hub）和 <strong>Sudokuniverse: Sudoku Puzzles</strong>（又称 Sudoku Universe）两款应用在 Google Play 和 App Store 上的隐私政策。两款应用均由开发者 <strong>Vu Dinh Huy</strong>（“我们”）发布，都包含广告和可选的应用内购买。",
       priv_link: "阅读完整的隐私政策",
       priv_scope_h: "适用范围",
-      priv_scope_p: "本政策适用于 Game Hub，以及我们在 iOS（App Store）和 Android（Google Play）上发布并链接到本页面的其他游戏和应用。如果某些内容仅适用于其中一个平台，我们会明确说明。",
+      priv_scope_p: "本政策适用于 Game Hub 和 Sudokuniverse，以及我们在 iOS（App Store）和 Android（Google Play）上发布并链接到本页面的其他游戏和应用。如果某些内容仅适用于其中一个平台，我们会明确说明。",
       priv_web_h: "本网站",
       priv_web_p: "本页面不使用 Cookie、跟踪器或分析工具，也不收集个人数据。你选择的语言仅保存在你的浏览器中。",
       priv_app_h: "我们的应用",
@@ -194,10 +194,10 @@
       sup_p3: "購入時に使用した Apple ID または Google アカウントでサインインした状態で、ゲーム内の「購入を復元」ボタンを使ってください。購入は Apple（App Store）または Google（Google Play）が処理し、そのアカウントに紐づきます。",
       priv_h: "プライバシーポリシー",
       priv_updated: "最終更新日：2026年12月27日",
-      priv_intro: "これは、Google Play と App Store で配信しているアプリ <strong>Game Hub: More Games-One Place</strong>（別名 2D Game Hub）のプライバシーポリシーです。本アプリは開発者 <strong>Vu Dinh Huy</strong>（以下「当社」）が公開しています。",
+      priv_intro: "これは、Google Play と App Store で配信しているアプリ <strong>Game Hub: More Games-One Place</strong>（別名 2D Game Hub）と <strong>Sudokuniverse: Sudoku Puzzles</strong>（別名 Sudoku Universe）のプライバシーポリシーです。どちらも開発者 <strong>Vu Dinh Huy</strong>（以下「当社」）が公開しており、広告と任意のアプリ内課金があります。",
       priv_link: "プライバシーポリシーの全文を読む",
       priv_scope_h: "適用範囲",
-      priv_scope_p: "本ポリシーは、Game Hub、およびこのページにリンクしている、iOS（App Store）と Android（Google Play）で公開している当社のその他のゲーム・アプリに適用されます。一方のプラットフォームにのみ当てはまる内容は、その旨を明記します。",
+      priv_scope_p: "本ポリシーは、Game Hub、Sudokuniverse、およびこのページにリンクしている、iOS（App Store）と Android（Google Play）で公開している当社のその他のゲーム・アプリに適用されます。一方のプラットフォームにのみ当てはまる内容は、その旨を明記します。",
       priv_web_h: "このウェブサイトについて",
       priv_web_p: "このページは Cookie、トラッカー、解析ツールを使用せず、個人データも収集しません。選択した言語はお使いのブラウザにのみ保存されます。",
       priv_app_h: "アプリについて",
@@ -270,10 +270,10 @@
       sup_p3: "구매할 때 사용한 Apple ID 또는 Google 계정으로 로그인한 상태에서 게임 안의 \"구입 복원\" 버튼을 사용하세요. 구매는 Apple(App Store) 또는 Google(Google Play)에서 처리하며 해당 계정에 연결됩니다.",
       priv_h: "개인정보 처리방침",
       priv_updated: "최종 업데이트: 2026년 12월 27일",
-      priv_intro: "이 문서는 Google Play와 App Store에서 제공되는 앱 <strong>Game Hub: More Games-One Place</strong>(2D Game Hub라고도 함)의 개인정보 처리방침입니다. 이 앱은 개발자 <strong>Vu Dinh Huy</strong>(“저희”)가 출시했습니다.",
+      priv_intro: "이 문서는 Google Play와 App Store에서 제공되는 앱 <strong>Game Hub: More Games-One Place</strong>(2D Game Hub라고도 함)와 <strong>Sudokuniverse: Sudoku Puzzles</strong>(Sudoku Universe라고도 함)의 개인정보 처리방침입니다. 두 앱 모두 개발자 <strong>Vu Dinh Huy</strong>(“저희”)가 출시했으며, 광고와 선택적 인앱 구매가 있습니다.",
       priv_link: "개인정보 처리방침 전문 보기",
       priv_scope_h: "적용 범위",
-      priv_scope_p: "이 정책은 Game Hub와, 이 페이지에 링크된 iOS(App Store) 및 Android(Google Play)용 저희의 다른 게임과 앱에 적용됩니다. 한 플랫폼에만 해당하는 내용은 따로 표시합니다.",
+      priv_scope_p: "이 정책은 Game Hub, Sudokuniverse와 이 페이지에 링크된 iOS(App Store) 및 Android(Google Play)용 저희의 다른 게임과 앱에 적용됩니다. 한 플랫폼에만 해당하는 내용은 따로 표시합니다.",
       priv_web_h: "이 웹사이트",
       priv_web_p: "이 페이지는 쿠키, 추적기, 분석 도구를 사용하지 않으며 개인 데이터를 수집하지 않습니다. 선택한 언어는 브라우저에만 저장됩니다.",
       priv_app_h: "우리의 앱",
@@ -346,10 +346,10 @@
       sup_p3: "Usa el botón \"Restaurar compras\" del juego, con la sesión iniciada con el Apple ID o la cuenta de Google con la que compraste. Las compras las gestiona Apple (App Store) o Google (Google Play) y están vinculadas a esa cuenta.",
       priv_h: "Política de privacidad",
       priv_updated: "Última actualización: 27 de diciembre de 2026",
-      priv_intro: "Esta es la política de privacidad de la app <strong>Game Hub: More Games-One Place</strong> (también llamada 2D Game Hub) en Google Play y App Store, publicada por el desarrollador <strong>Vu Dinh Huy</strong> (“nosotros”).",
+      priv_intro: "Esta es la política de privacidad de las apps <strong>Game Hub: More Games-One Place</strong> (también llamada 2D Game Hub) y <strong>Sudokuniverse: Sudoku Puzzles</strong> (también llamada Sudoku Universe) en Google Play y App Store. Ambas las publica el desarrollador <strong>Vu Dinh Huy</strong> (“nosotros”), muestran anuncios y ofrecen compras opcionales dentro de la app.",
       priv_link: "Leer la política de privacidad completa",
       priv_scope_h: "A quién se aplica esta política",
-      priv_scope_p: "Esta política se aplica a Game Hub y a los demás juegos y apps que publicamos en iOS (App Store) y Android (Google Play) y que enlazan a esta página. Cuando algo se aplique solo a una plataforma, lo indicaremos.",
+      priv_scope_p: "Esta política se aplica a Game Hub, a Sudokuniverse y a los demás juegos y apps que publicamos en iOS (App Store) y Android (Google Play) y que enlazan a esta página. Cuando algo se aplique solo a una plataforma, lo indicaremos.",
       priv_web_h: "Este sitio web",
       priv_web_p: "Esta página no usa cookies, rastreadores ni analíticas, y no recopila datos personales. Tu elección de idioma se guarda solo en tu navegador.",
       priv_app_h: "Nuestras aplicaciones",
@@ -422,10 +422,10 @@
       sup_p3: "Use o botão \"Restaurar compras\" no jogo, conectado com o Apple ID ou a conta Google que você usou para comprar. As compras são processadas pela Apple (App Store) ou pelo Google (Google Play) e vinculadas a essa conta.",
       priv_h: "Política de privacidade",
       priv_updated: "Última atualização: 27 de dezembro de 2026",
-      priv_intro: "Esta é a política de privacidade do app <strong>Game Hub: More Games-One Place</strong> (também chamado de 2D Game Hub) no Google Play e na App Store, publicado pelo desenvolvedor <strong>Vu Dinh Huy</strong> (“nós”).",
+      priv_intro: "Esta é a política de privacidade dos apps <strong>Game Hub: More Games-One Place</strong> (também chamado de 2D Game Hub) e <strong>Sudokuniverse: Sudoku Puzzles</strong> (também chamado de Sudoku Universe) no Google Play e na App Store. Ambos são publicados pelo desenvolvedor <strong>Vu Dinh Huy</strong> (“nós”), exibem anúncios e oferecem compras opcionais no app.",
       priv_link: "Ler a política de privacidade completa",
       priv_scope_h: "A quem esta política se aplica",
-      priv_scope_p: "Esta política se aplica ao Game Hub e aos outros jogos e apps que publicamos no iOS (App Store) e no Android (Google Play) e que apontam para esta página. Quando algo valer apenas para uma plataforma, informaremos.",
+      priv_scope_p: "Esta política se aplica ao Game Hub, ao Sudokuniverse e aos outros jogos e apps que publicamos no iOS (App Store) e no Android (Google Play) e que apontam para esta página. Quando algo valer apenas para uma plataforma, informaremos.",
       priv_web_h: "Este site",
       priv_web_p: "Esta página não usa cookies, rastreadores nem ferramentas de análise, e não coleta dados pessoais. Sua escolha de idioma é salva apenas no seu navegador.",
       priv_app_h: "Nossos aplicativos",
@@ -498,10 +498,10 @@
       sup_p3: "Нажмите кнопку «Восстановить покупки» в игре, войдя в тот Apple ID или аккаунт Google, с которым вы покупали. Покупки обрабатывает Apple (App Store) или Google (Google Play), и они привязаны к этому аккаунту.",
       priv_h: "Политика конфиденциальности",
       priv_updated: "Последнее обновление: 27 декабря 2026 г.",
-      priv_intro: "Это политика конфиденциальности приложения <strong>Game Hub: More Games-One Place</strong> (также 2D Game Hub) в Google Play и App Store. Приложение выпускает разработчик <strong>Vu Dinh Huy</strong> («мы»).",
+      priv_intro: "Это политика конфиденциальности приложений <strong>Game Hub: More Games-One Place</strong> (также 2D Game Hub) и <strong>Sudokuniverse: Sudoku Puzzles</strong> (также Sudoku Universe) в Google Play и App Store. Оба приложения выпускает разработчик <strong>Vu Dinh Huy</strong> («мы»); в них есть реклама и необязательные встроенные покупки.",
       priv_link: "Читать политику конфиденциальности полностью",
       priv_scope_h: "На кого распространяется политика",
-      priv_scope_p: "Эта политика распространяется на Game Hub и другие наши игры и приложения для iOS (App Store) и Android (Google Play), которые ссылаются на эту страницу. Если что-то относится только к одной платформе, мы это укажем.",
+      priv_scope_p: "Эта политика распространяется на Game Hub, Sudokuniverse и другие наши игры и приложения для iOS (App Store) и Android (Google Play), которые ссылаются на эту страницу. Если что-то относится только к одной платформе, мы это укажем.",
       priv_web_h: "Этот сайт",
       priv_web_p: "Эта страница не использует cookie, трекеры и аналитику и не собирает персональные данные. Выбранный язык сохраняется только в вашем браузере.",
       priv_app_h: "Наши приложения",
@@ -537,9 +537,9 @@
   };
 
   var root = document.documentElement;
-  // privacy/index.html sets data-page="privacy": the title is then the policy's name plus the app's store name.
+  // privacy/index.html sets data-page="privacy": the title is then the policy's name plus the apps it covers.
   var PRIVACY_PAGE = root.getAttribute("data-page") === "privacy";
-  var APP_NAME = "Game Hub: More Games-One Place";
+  var APP_NAMES = "Game Hub & Sudokuniverse";
   var select = document.getElementById("lang-select");
   var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n],[data-i18n-html]"));
 
@@ -554,7 +554,7 @@
   function apply(lang) {
     var d = T[lang] || EN;
     root.lang = lang;
-    document.title = PRIVACY_PAGE ? d.priv_h + " – " + APP_NAME : d.title || EN.title;
+    document.title = PRIVACY_PAGE ? d.priv_h + " – " + APP_NAMES : d.title || EN.title;
     var description = PRIVACY_PAGE ? d.priv_intro.replace(/<[^>]+>/g, "") : d.description || EN.description;
     document.querySelector('meta[name="description"]').content = description;
     var ogDescription = document.querySelector('meta[property="og:description"]');
